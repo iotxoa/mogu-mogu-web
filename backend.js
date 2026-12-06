@@ -25,11 +25,12 @@ function remember(value) {
   else sessionStorage.removeItem(storageKey);
 }
 
-async function request(path, { method = 'GET', body, token, minimal = false } = {}) {
+async function request(path, { method = 'GET', body, token, minimal = false, representation = false } = {}) {
   const headers = { apikey: supabaseKey };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (minimal) headers.Prefer = 'return=minimal';
+  if (representation) headers.Prefer = 'return=representation';
   const response = await fetch(url + path, {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body),
     cache: 'no-store', signal: AbortSignal.timeout(15000)

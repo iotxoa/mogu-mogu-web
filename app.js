@@ -82,7 +82,7 @@ function saveDemo() {
 }
 
 async function loadProfile() {
-  [profile] = await backend.api('members?select=household_id,persona,onboarded,start_page,menu_overview');
+  [profile] = await backend.api('members?select=user_id,household_id,persona,onboarded,start_page,menu_overview');
   if (profile) {
     guideDraft = {
       start_page: profile.start_page || defaultPreferences.start_page,
@@ -583,7 +583,10 @@ document.addEventListener('click', event => {
     } else if ('onboard' in controls) {
       const settings = { ...guideDraft, onboarded: true };
       if (backend.configured) {
-        await backend.api('members', { method: 'PATCH', minimal: true, body: settings });
+        const [saved] = await backend.api('members?user_id=eq.' + encodeURIComponent(profile.user_id), {
+          method: 'PATCH', representation: true, body: settings
+        });
+        if (!saved || saved.user_id !== profile.user_id) throw new Error('No se actualizó el perfil.');
       }
       const previous = profile;
       profile = { ...profile, ...settings };
@@ -631,7 +634,7 @@ document.addEventListener('click', event => {
       await go('inicio');
       await closing;
     }
-  });
+  }, 'onboard' in controls ? 'No se pudieron guardar tus preferencias. Tus selecciones siguen aquí. Inténtalo de nuevo.' : undefined);
 });
 
 function openLinkedRecipe() {
