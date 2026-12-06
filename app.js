@@ -224,10 +224,11 @@ function kitchen() {
     Number(Boolean(items['t' + i + 'b'])), 0);
   return '<p class="notice">El domingo hacéis las bases y dejáis también listo lo del lunes. Después, preparáis el desayuno y la comida de mañana cada víspera.</p>' +
     button('Abrir plan de víspera', 'page', 'vispera') +
+    '<p class="notice"><strong>Empieza por el caldo.</strong> Al colarlo, guarda el líquido para las sopas de la semana y aparta la zanahoria y el calabacín cocidos para la crema de calabaza. Etiqueta cada táper con el nombre de lo que lleva y el día en que lo usarás.</p>' +
     '<p>Domingo · 120–150 min para las bases · dos personas · sin horno</p><div class="groups">' +
     bases.map(([code, title, time, allotment]) => {
       const { ingredients, steps } = batchDetails[code];
-      return card(title, '<p class="eyebrow">' + code + ' · ' + time + '</p><p><strong>' + allotment +
+      return card(title, '<p class="eyebrow">' + time + '</p><p><strong>' + allotment +
         '</strong></p><details class="batch-method"><summary>Ingredientes y preparación paso a paso</summary><ul>' +
         ingredients.map(item => '<li>' + item + '</li>').join('') + '</ul><ol>' +
         steps.map(step => '<li>' + step + '</li>').join('') + '</ol></details>');
@@ -264,17 +265,17 @@ function prepPage() {
     '<details class="weekly-index"><summary>Si Irati también necesita dejar su desayuno listo</summary><p>' +
     plan.irati + '</p>' + button('Abrir receta', 'prep-dish', '1') + '</details>' +
     '<details class="weekly-index"><summary>Repaso de táperes</summary><p>' +
-    (evening === 1 ? 'A1 para la sopa del martes. ' : '') + thaw[evening][1] + '</p></details>';
+    thaw[evening][1] + '</p></details>';
 }
 
 function pantry() {
   return '<div class="groups">' +
     card('Ya tenemos', '<p>250 g de fideos, 500 g de avena, 1,2 kg de pan, aceite, sal, perejil y canela.</p>') +
-    card('Nevera', '<p>B1, D1 y F1. Guarda A1 en el congelador y pásalo a la nevera el lunes por la noche.</p>') +
-    card('Congelador', '<p>A1–A4, B2, C1–C2, D2–D3, E1–E3 y F2–F3. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
+    card('Nevera', '<p>Para el lunes, guarda la crema de calabaza de la cena, las verduras guisadas de la comida y las tortitas del desayuno.</p>') +
+    card('Congelador', '<p>Guarda los cuatro táperes de caldo, la crema de reserva, los dos curris, las verduras guisadas del miércoles y el jueves, la compota y las tortitas del viernes y el sábado. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
     card('Sobrantes previstos', '<p>140 g de arroz, 850 g de harina, 200 g de lentejas, 170 g de avena, 320 g de pan, 400 g de patatas, 50 g de zanahorias y 1 huevo. Antes de desayunos libres y meriendas.</p>') +
     '</div><h2>La noche anterior</h2><article>' +
-    thaw.map(([when, what], index) => checklist('d' + index, when + ' · ' + (index === 1 ? 'A1; ' : '') + what)).join('') +
+    thaw.map(([when, what], index) => checklist('d' + index, when + ' · ' + what)).join('') +
     '</article><p class="notice">Descongela en la nevera. Para el chahan, cuece el arroz ese mismo día y saltéalo al terminar. Recalienta solo lo que vayáis a comer, hasta que esté bien caliente.</p>' +
     '<form data-form="inventory"><label for="inventory">Inventario de fin de semana · compartido</label>' +
     '<textarea id="inventory" name="inventory" maxlength="4000" rows="4">' + escape(items.inventory) + '</textarea>' +

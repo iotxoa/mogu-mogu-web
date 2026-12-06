@@ -10,14 +10,14 @@ export const meals = [
   ['Tarro de yogur y compota', 'Desayuno libre de despensa', 'Curry japonés con arroz', 'Sopa de verduras y tofu']
 ];
 
-export const shop=[['Verduras',[['Patatas','2 kg',3],['Zanahorias','2 kg',2.5],['Calabaza','1 kg',2],['Calabacines','1,5 kg',3],['Berenjena','1 grande',1],['Espinacas congeladas','450 g',1.6]]],['Fruta',[['Plátanos','1,5 kg',2.5],['Manzanas','2 kg',3.2],['Mandarinas','1,5 kg',2.5]]],['Proteínas',[['Tofu firme','1,2 kg',9.5],['Huevos','30',7.5],['Lentejas rojas peladas','500 g',2.5]]],['Lácteos',[['Queso fresco','500 g',3],['Yogur natural','1,5 kg',3.3],['Leche o bebida de soja enriquecida','3 L',3]]],['Cereales',[['Arroz redondo','1,5 kg',3],['Harina','1 kg',1]]],['Condimentos',[['Salsa de soja','1 botella',2.5],['Jengibre','100 g',.8],['Nori opcional','1 paquete',2.5],['Cúrcuma','1 bote',1],['Comino','1 bote',1],['Azúcar opcional','1 paquete',1.2]]]];
+export const shop=[['Verduras',[['Patatas','2 kg',3],['Zanahorias','2 kg',2.5],['Calabaza','1 kg sin piel ni semillas',2],['Calabacines','1,5 kg',3],['Berenjena','1 grande',1],['Espinacas congeladas','450 g',1.6]]],['Fruta',[['Plátanos','1,5 kg',2.5],['Manzanas','2 kg',3.2],['Mandarinas','1,5 kg',2.5]]],['Proteínas',[['Tofu firme','1,2 kg',9.5],['Huevos','30',7.5],['Lentejas rojas peladas','500 g',2.5]]],['Lácteos',[['Queso fresco','500 g',3],['Yogur natural','1,5 kg',3.3],['Leche o bebida de soja enriquecida','3 L',3]]],['Cereales',[['Arroz redondo','1,5 kg',3],['Harina','1 kg',1]]],['Condimentos',[['Salsa de soja','1 botella',2.5],['Jengibre','100 g',.8],['Nori opcional','1 paquete',2.5],['Cúrcuma','1 bote',1],['Comino','1 bote',1],['Azúcar opcional','1 paquete',1.2]]]];
 export const bases = [
-  ['A', 'Caldo vegetal', '40–45 min', 'A1 800 ml, A2 300 ml, A3 300 ml, A4 600 ml.'],
-  ['B', 'Crema de calabaza', '25–30 min', 'B1 lunes, B2 reserva congelada.'],
-  ['C', 'Curry suave', '40–45 min', 'C1 miércoles, C2 domingo.'],
-  ['D', 'Nimono', '25–30 min', 'D1 lunes, D2 miércoles, D3 jueves.'],
-  ['E', 'Compota', '20–25 min', 'E1 miércoles, E2 domingo, E3 dos raciones de merienda.'],
-  ['F', 'Tortitas para llevar', '25–30 min', 'F1 lunes, F2 viernes, F3 sábado. Cuatro tortitas por táper.']
+  ['A', 'Caldo vegetal', '40–45 min', '800 ml para el martes, 300 ml para el jueves, 300 ml para el viernes y 600 ml para el domingo.'],
+  ['B', 'Crema de calabaza', '25–30 min', 'Dos raciones para el lunes y dos de reserva congeladas.'],
+  ['C', 'Curry suave', '40–45 min', 'Dos raciones para el miércoles y dos para el domingo.'],
+  ['D', 'Verduras guisadas (nimono)', '25–30 min', 'Dos raciones para cada día: lunes, miércoles y jueves.'],
+  ['E', 'Compota', '20–25 min', 'Una ración para el miércoles, otra para el domingo y dos para meriendas.'],
+  ['F', 'Tortitas para llevar', '25–30 min', 'Un táper para el lunes, otro para el viernes y otro para el sábado. Cuatro tortitas por táper.']
 ];
 export const tasks=[['00–15','Cortar verduras del caldo y ponerlo a cocer','Pelar patatas y zanahorias del curry'],['15–35','Preparar verduras de la crema','Cocer lentejas y cortar verduras del nimono'],['35–55','Colar caldo y cocinar crema','Terminar curry y cocinar nimono'],['55–75','Triturar crema y cocinar compota','Terminar nimono y etiquetar recipientes'],['75–100','Preparar y cocinar tortitas','Repartir caldo, curry, verduras y crema'],['100–120','Repartir tortitas y compota','Congelar pan en porciones y organizar congelador'],['120–150','Organizar ingredientes frescos','Recoger cocina']];
-export const thaw=[['Domingo noche','Dejar B1, D1 y F1 en la nevera'],['Lunes noche','Preparar bocadillo de tortilla'],['Martes noche','C1, D2, E1; preparar tarro de avena'],['Miércoles noche','A2, D3; preparar bocadillo de queso'],['Jueves noche','A3, F2'],['Viernes noche','F3'],['Sábado noche','C2, A4, E2; preparar tarro de avena']];
+export const thaw=[['Domingo noche','Deja en la nevera la crema de calabaza, las verduras guisadas y las tortitas del lunes.'],['Lunes noche','Pasa el caldo del martes a la nevera y prepara el bocadillo de tortilla.'],['Martes noche','Pasa a la nevera el curry, las verduras guisadas y la compota del miércoles. Prepara el tarro de avena.'],['Miércoles noche','Pasa a la nevera el caldo y las verduras guisadas del jueves. Prepara el bocadillo de queso.'],['Jueves noche','Pasa a la nevera el caldo y las tortitas del viernes.'],['Viernes noche','Pasa a la nevera las tortitas del sábado.'],['Sábado noche','Pasa a la nevera el curry, el caldo y la compota del domingo. Prepara el tarro de avena.']];

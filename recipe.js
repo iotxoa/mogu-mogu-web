@@ -38,7 +38,7 @@ function image(model) {
 function baseNotes(model) {
   return model.bases.map(([code, title, time, allotment]) => {
     const detail = batchDetails[code];
-    return `<section class="base-note"><h3>Base ${code} · ${title}</h3><p>${time} · ${allotment}</p>
+    return `<section class="base-note"><h3>${title}</h3><p>${time} · ${allotment}</p>
       <ul>${detail.ingredients.map(item => '<li>' + item + '</li>').join('')}</ul>
       <ol>${detail.steps.map(step => '<li>' + step + '</li>').join('')}</ol></section>`;
   }).join('');
@@ -157,7 +157,7 @@ async function shareRecipe() {
       '', 'Preparación', ...active.steps.map((value, index) => (index + 1) + '. ' + value),
       ...active.bases.flatMap(([code, title, time, allotment]) => {
         const detail = batchDetails[code];
-        return ['', 'Base ' + code + ' · ' + title, time + ' · ' + allotment,
+        return ['', title, time + ' · ' + allotment,
           ...detail.ingredients.map(value => '• ' + value),
           ...detail.steps.map((value, index) => (index + 1) + '. ' + value)];
       })
