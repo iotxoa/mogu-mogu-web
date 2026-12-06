@@ -39,7 +39,7 @@ export async function mountPlateReviews(root, day, slot, session) {
   const query = '&meal_date=eq.' + date + '&slot=eq.' + slot;
   const { profile, api, configured } = session;
   const shared = () => api('plate_reviews?select=' + reviewFields + query);
-  const samples = sampleReviews.filter(row => row.meal_date === date && row.slot === slot);
+  const samples = configured ? [] : sampleReviews.filter(row => row.meal_date === date && row.slot === slot);
   const readOnly = !profile;
   let busy = false;
   try {
@@ -50,7 +50,8 @@ export async function mountPlateReviews(root, day, slot, session) {
     if (!root.isConnected) return;
     const mine = reviews.find(row => row.persona === profile?.persona);
     const personal = privateRows[0];
-    root.innerHTML = '<header><p class="eyebrow">' + (readOnly ? 'Ejemplo · Datos ficticios' : 'Visible para vuestro hogar') +
+    root.innerHTML = '<header><p class="eyebrow">' +
+      (readOnly && !configured ? 'Ejemplo · Datos ficticios' : 'Visible para vuestro hogar') +
       '</p><h3>Valoraciones del plato</h3></header><div class="plate-review-grid" data-review-cards>' +
       reviewCards(reviews) + '</div>' + (readOnly
       ? '<p>' + (configured ? 'Entra con tu cuenta para valorar este plato.' : 'Conecta Supabase para guardar una valoración.') + '</p>'

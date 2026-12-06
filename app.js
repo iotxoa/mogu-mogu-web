@@ -240,16 +240,17 @@ function pantry() {
 
 function diary() {
   const preview = !profile;
-  const entries = preview ? sampleReviews : reviews;
+  const demo = preview && !backend.configured;
+  const entries = demo ? sampleReviews : preview ? [] : reviews;
   const datesList = '<div class="tabs journal-days" aria-label="Fechas del diario">' +
     days.map((label, i) => '<button data-day="' + i + '" aria-pressed="' + (i === day) + '"' +
       (entries.some(review => review.meal_date === dates[i]) ? ' data-filled aria-label="' + label + ', con valoraciones"' : '') +
       '>' + label + '</button>').join('') +
     '</div>';
   const banner = '<header class="journal-banner"><div><p class="eyebrow">' +
-    (preview ? 'Vista previa · Entradas ficticias' : 'Cuaderno de los platos · Japón') +
+    (demo ? 'Vista previa · Entradas ficticias' : 'Cuaderno de los platos · Japón') +
     '</p><h1>Diario</h1><p>' + (preview
-      ? 'Así se ven las reseñas de cada plato. Entra con tu cuenta para escribir.'
+      ? 'Entra con tu cuenta para ver las reseñas de tu hogar y escribir las tuyas.'
       : 'Vuestras puntuaciones y notas culinarias se ven aquí.' +
         (profile.persona === 'jurgi' ? ' Tus apuntes sobre cómo te sentó cada plato están en su ficha y solo los ves tú.' : '')) +
     '</p></div>' + (preview && backend.configured ? button('Entrar', 'page', 'cuenta') : '') + '</header>';
