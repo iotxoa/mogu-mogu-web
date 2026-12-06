@@ -5,6 +5,7 @@ import { mealLabels as labels, linkedRecipe, openRecipe, closeRecipe } from './r
 import { openArtwork } from './artwork-viewer.js';
 import { mealDates, reviewCards, sampleReviews, weekReviews } from './plate-reviews.js';
 import { carryCare, carrySource, currentEvening, eveningPrep, riceCare, riceSource } from './evening-prep.js';
+import { batchDetails } from './cooking-detail.js';
 
 let backend;
 const view = document.querySelector('#view');
@@ -224,8 +225,13 @@ function kitchen() {
   return '<p class="notice">El domingo hacéis las bases y dejáis también listo lo del lunes. Después, preparáis el desayuno y la comida de mañana cada víspera.</p>' +
     button('Abrir plan de víspera', 'page', 'vispera') +
     '<p>Domingo · 120–150 min para las bases · dos personas · sin horno</p><div class="groups">' +
-    bases.map(([code, title, time, instructions, allotment]) =>
-      card(title, '<p class="eyebrow">' + code + ' · ' + time + '</p><p>' + instructions + '</p><p><strong>' + allotment + '</strong></p>')).join('') +
+    bases.map(([code, title, time, allotment]) => {
+      const { ingredients, steps } = batchDetails[code];
+      return card(title, '<p class="eyebrow">' + code + ' · ' + time + '</p><p><strong>' + allotment +
+        '</strong></p><details class="batch-method"><summary>Ingredientes y preparación paso a paso</summary><ul>' +
+        ingredients.map(item => '<li>' + item + '</li>').join('') + '</ul><ol>' +
+        steps.map(step => '<li>' + step + '</li>').join('') + '</ol></details>');
+    }).join('') +
     '</div><h2>Reparto de tareas</h2><p>' + complete + ' de ' + tasks.length * 2 + ' completadas</p>' +
     tasks.map(([time, irati, jurgi], i) => card(time + ' min', checklist('t' + i + 'a', 'Irati · ' + irati) +
       checklist('t' + i + 'b', 'Jurgi · ' + jurgi))).join('') +

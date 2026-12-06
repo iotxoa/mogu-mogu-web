@@ -4,6 +4,7 @@ import { openArtwork } from './artwork-viewer.js';
 import { icon } from './art.js';
 import { mountPlateReviews } from './plate-reviews.js';
 import { prepForRecipe, riceCare, riceSource } from './evening-prep.js';
+import { batchDetails, cookingDetails } from './cooking-detail.js';
 
 export const mealLabels = [
   'Desayuno de Jurgi · para llevar', 'Desayuno de Irati', 'Comida · 2 raciones', 'Cena · 2 raciones'
@@ -15,31 +16,12 @@ const progress = new Map();
 let active;
 let opener;
 
-const extras = {
-  '0-0': ['Sirve las tortitas del táper F1 con el yogur y lleva la mandarina aparte.'],
-  '0-2': ['Cuece el arroz siguiendo el envase.', 'Seca el tofu, córtalo en dados y dóralo en la sartén. Añade la soja y el jengibre al gusto.',
-    'Calienta el nimono D1 y reparte el arroz, el tofu y las verduras en dos cuencos.'],
-  '1-1': ['Corta el plátano y sírvelo con el yogur y los copos de avena.'],
-  '2-1': ['Tuesta el pan y cuaja los huevos. Acompaña con la fruta.'],
-  '4-1': ['Tuesta el pan, reparte el queso fresco y añade la fruta al servir.'],
-  '5-1': ['Tuesta el pan con el queso fresco o sirve el yogur como alternativa.'],
-  '6-1': ['Elige entre una tostada con queso fresco o un bol de yogur con avena y fruta de la despensa.']
-};
-
 function recipe(day, slot) {
-  const key = day + '-' + slot;
-  const [first, ...instructions] = meals[day][slot + 4].split(/\. /);
-  const flexible = key === '6-1';
-  const measured = first.replace(/\.$/, '');
-  const ingredients = flexible ? ['Pan y queso fresco', 'O yogur, avena y fruta'] :
-    measured.replace(/ y (?=mandarina|fruta|\d+ g de queso fresco|160 g arroz)/g, ', ').split(', ')
-      .map(value => value.replace(/\b([A-F])(\d)\b/g, (code, letter) =>
-        'Táper ' + code + ' · ' + bases.find(([base]) => base === letter)[1]));
-  const letters = [...new Set(measured.match(/\b[A-F](?=\d\b)/g) || [])];
+  const detail = cookingDetails[day][slot];
   return {
-    key, slot, day, title: meals[day][slot], ingredients,
-    steps: extras[key] || instructions.map(step => step.replace(/\.?$/, '.')),
-    bases: bases.filter(([letter]) => letters.includes(letter)),
+    key: day + '-' + slot, slot, day, title: meals[day][slot],
+    ingredients: detail.ingredients, steps: detail.steps,
+    bases: bases.filter(([letter]) => detail.bases.includes(letter)),
     prep: prepForRecipe(day, slot)
   };
 }
@@ -54,9 +36,12 @@ function image(model) {
 }
 
 function baseNotes(model) {
-  return model.bases.map(([code, title, time, instructions, allotment]) =>
-    `<section class="base-note"><h3>Base ${code} · ${title}</h3><p>${time}. ${instructions}</p><p>${allotment}</p></section>`
-  ).join('');
+  return model.bases.map(([code, title, time, allotment]) => {
+    const detail = batchDetails[code];
+    return `<section class="base-note"><h3>Base ${code} · ${title}</h3><p>${time} · ${allotment}</p>
+      <ul>${detail.ingredients.map(item => '<li>' + item + '</li>').join('')}</ul>
+      <ol>${detail.steps.map(step => '<li>' + step + '</li>').join('')}</ol></section>`;
+  }).join('');
 }
 
 function checkRows(values, section, selected) {
@@ -170,8 +155,12 @@ async function shareRecipe() {
       ...(active.prep ? ['', 'La víspera · ' + active.prep.evening, active.prep.task,
         active.prep.next, ...(active.prep.rice ? [riceCare] : [])].filter(Boolean) : []),
       '', 'Preparación', ...active.steps.map((value, index) => (index + 1) + '. ' + value),
-      ...active.bases.flatMap(([code, title, time, instructions, allotment]) =>
-        ['', 'Base ' + code + ' · ' + title, time + '. ' + instructions, allotment])
+      ...active.bases.flatMap(([code, title, time, allotment]) => {
+        const detail = batchDetails[code];
+        return ['', 'Base ' + code + ' · ' + title, time + ' · ' + allotment,
+          ...detail.ingredients.map(value => '• ' + value),
+          ...detail.steps.map((value, index) => (index + 1) + '. ' + value)];
+      })
     ].join('\n');
     try {
       await navigator.clipboard.writeText(text);

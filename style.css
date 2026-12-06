@@ -810,6 +810,17 @@ body[data-page="vispera"] .day-heading span {
 .prep-dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
 .prep-dishes .check + .pill { margin-top: .55rem; }
 .recipe-vigil { grid-column: 1 / -1; background: #e9efcf; border-color: #b7c881; }
+.recipe-section .base-note ul, .batch-method ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.recipe-section .base-note ol, .batch-method ol {
+  list-style: decimal;
+  padding-left: 1.3rem;
+}
+.recipe-section .base-note li + li { border-top: 0; }
+.recipe-section .base-note ol li + li, .batch-method ol li + li { margin-top: .5rem; }
+.batch-method { margin-bottom: 0; }
 @media (max-width: 650px) {
   .diary-plates, .prep-dishes { grid-template-columns: 1fr; }
 }
