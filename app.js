@@ -3,6 +3,7 @@ import { themes, characters, destination, mascots, portrait, icon } from './art.
 import { foodByDay, foodIllustration } from './food-art.js';
 import { mealLabels as labels, linkedRecipe, openRecipe, closeRecipe } from './recipe.js';
 import { openArtwork } from './artwork-viewer.js';
+import { mealDates, reviewCards, sampleReviews, weekReviews } from './plate-reviews.js';
 
 let backend;
 const view = document.querySelector('#view');
@@ -10,7 +11,7 @@ const nav = document.querySelector('#nav');
 const status = document.querySelector('#status');
 const account = document.querySelector('#account');
 const pages = { inicio: 'Inicio', menu: 'Menú', compra: 'Compra', cocina: 'Cocina', despensa: 'Despensa', diario: 'Diario' };
-const dates = days.map((_, i) => '2026-12-' + String(i + 7).padStart(2, '0'));
+const dates = mealDates;
 const demoKey = 'mogu-mogu.demo';
 const euro = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const symbols = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -28,6 +29,7 @@ let signedIn = false;
 let profile;
 let items = {};
 let journal = {};
+let reviews = [];
 let busy = false;
 
 function card(title, body) {
@@ -236,48 +238,46 @@ function pantry() {
     '<button class="pill">Guardar inventario</button></form>';
 }
 
-function options(name, label, values, selected) {
-  return '<label for="' + name + '">' + label + '</label><select name="' + name + '" id="' + name + '">' +
-    values.map(value => '<option value="' + value + '"' + (value === selected ? ' selected' : '') + '>' +
-      (value || 'Sin registrar') + '</option>').join('') + '</select>';
-}
-
-const exampleJournal = {
-  '2026-12-07': { rating: 'Repetir', feeling: 'Bien', note: 'El donburi quedó muy bien con un toque de jengibre. La próxima vez, dorar un poco más el tofu.' },
-  '2026-12-08': { rating: 'Repetir', feeling: 'Bien', note: 'La sopa de fideos fue la favorita del día. Reservar un poco de caldo para otra cena.' },
-  '2026-12-09': { rating: 'Mejorable', feeling: 'Regular', note: 'Los onigiri se deshicieron un poco. Probar a formarlos cuando el arroz esté algo más tibio.' }
-};
-
 function diary() {
-  const preview = !signedIn;
-  const entries = preview ? exampleJournal : journal;
-  const current = entries[dates[day]] || {};
+  const preview = !profile;
+  const entries = preview ? sampleReviews : reviews;
   const datesList = '<div class="tabs journal-days" aria-label="Fechas del diario">' +
     days.map((label, i) => '<button data-day="' + i + '" aria-pressed="' + (i === day) + '"' +
-      (entries[dates[i]] ? ' data-filled aria-label="' + label + ', con entrada"' : '') + '>' + label + '</button>').join('') +
+      (entries.some(review => review.meal_date === dates[i]) ? ' data-filled aria-label="' + label + ', con valoraciones"' : '') +
+      '>' + label + '</button>').join('') +
     '</div>';
   const banner = '<header class="journal-banner"><div><p class="eyebrow">' +
-    (preview ? 'Vista previa · Entradas ficticias' : 'Cuaderno personal · Japón') +
+    (preview ? 'Vista previa · Entradas ficticias' : 'Cuaderno de los platos · Japón') +
     '</p><h1>Diario</h1><p>' + (preview
-      ? 'Así se verá tu diario. ' + (backend.configured ? 'Entra con tu cuenta para escribir.' : 'Conecta Supabase para guardar tu diario privado.')
-      : 'Solo tú puedes consultar y editar tus entradas.') + '</p></div>' +
-    (preview && backend.configured ? button('Entrar', 'page', 'cuenta')
-      : !preview && Object.keys(journal).length ? button('Exportar mi diario', 'export') : '') + '</header>';
-  const title = '<h2>' + days[day] + '</h2>';
-  const pageContent = preview
-    ? '<article class="journal-sheet">' + title + (current.note
-      ? '<dl class="journal-facts"><div><dt>Valoración</dt><dd>' + escape(current.rating) +
-        '</dd></div><div><dt>Cómo me sentó</dt><dd>' + escape(current.feeling) +
-        '</dd></div></dl><h3>Notas personales</h3><div class="journal-example">' + escape(current.note) + '</div>'
-      : '<p>Este día todavía no tiene una entrada de ejemplo.</p>') + '</article>'
-    : '<form class="journal-sheet" data-form="journal">' + title + '<div class="journal-facts">' +
-      '<div>' + options('rating', 'Valoración', ['', 'Repetir', 'Mejorable', 'Descartar'], current.rating || '') + '</div>' +
-      '<div>' + options('feeling', 'Cómo me sentó', ['', 'Bien', 'Regular', 'Mal'], current.feeling || '') + '</div></div>' +
-      '<label for="note">Notas personales</label><textarea id="note" name="note" maxlength="4000" rows="5">' +
-      escape(current.note) + '</textarea><div class="actions"><button class="pill">Guardar entrada</button>' +
-      (entries[dates[day]] ? button('Borrar entrada', 'delete') : '') + '</div></form>';
-  return banner + datesList + '<div class="journal-spread">' + pageContent +
-    '<aside class="journal-art">' + foodIllustration(foodByDay[day][2]) + '<p>' + meals[day][2] + '</p></aside></div>';
+      ? 'Así se ven las reseñas de cada plato. Entra con tu cuenta para escribir.'
+      : 'Vuestras puntuaciones y notas culinarias se ven aquí.' +
+        (profile.persona === 'jurgi' ? ' Tus apuntes sobre cómo te sentó cada plato están en su ficha y solo los ves tú.' : '')) +
+    '</p></div>' + (preview && backend.configured ? button('Entrar', 'page', 'cuenta') : '') + '</header>';
+  const plates = labels.map((label, slot) => '<article class="diary-plate">' +
+    foodIllustration(foodByDay[day][slot]) + '<div class="diary-plate-body"><p class="eyebrow">' + label +
+    '</p><h2>' + meals[day][slot] + '</h2><div class="plate-review-grid" data-diary-reviews="' + slot + '">' +
+    reviewCards(entries.filter(review => review.meal_date === dates[day] && review.slot === slot)) + '</div>' +
+    button(preview ? 'Ver ficha' : 'Valorar plato', 'plate-review', String(slot)) + '</div></article>').join('');
+  const history = Object.entries(journal).map(([date, entry]) =>
+    card(days[dates.indexOf(date)] || date, '<p>' +
+      [entry.rating, entry.feeling].filter(Boolean).map(escape).join(' · ') + '</p><p>' + escape(entry.note) + '</p>' +
+      button('Borrar entrada', 'delete-history', date))).join('');
+  return banner + datesList + '<div class="diary-plates">' + plates + '</div>' +
+    (!preview && history ? '<details class="weekly-index"><summary>Mis entradas anteriores · privadas</summary>' +
+      history + button('Exportar histórico', 'export') + '</details>' : '');
+}
+
+function showRecipe(recipeDay, slot, source, jumpToReviews = false) {
+  openRecipe(recipeDay, slot, source, {
+    profile, api: backend.api, configured: backend.configured,
+    onReviewSaved(date, updatedSlot, updated) {
+      reviews = reviews.filter(row => row.meal_date !== date || row.slot !== updatedSlot).concat(updated);
+      if (page === 'diario' && dates[day] === date) {
+        const grid = view.querySelector('[data-diary-reviews="' + updatedSlot + '"]');
+        if (grid) grid.innerHTML = reviewCards(updated);
+      }
+    }
+  }, jumpToReviews);
 }
 
 function loginView() {
@@ -355,7 +355,7 @@ async function go(next) {
   if (next === 'diario') {
     week = 'japon';
     day = 0;
-    if (signedIn) await loadJournal();
+    if (profile) await Promise.all([loadJournal(), weekReviews(backend.api).then(rows => { reviews = rows; })]);
   }
   if (profile && backend.configured && week === 'japon' && ['compra', 'cocina', 'despensa'].includes(next)) {
     await loadItems();
@@ -444,6 +444,7 @@ async function run(action, fallback, onError) {
       profile = undefined;
       items = {};
       journal = {};
+      reviews = [];
       page = 'cuenta';
       render();
       status.textContent = 'La sesión ha caducado. Vuelve a entrar.';
@@ -499,14 +500,6 @@ document.addEventListener('submit', event => {
     } else if (kind === 'inventory') {
       await updateItem('inventory', data.inventory);
       status.textContent = 'Inventario guardado.';
-    } else {
-      const date = dates[day];
-      await backend.api('rpc/save_journal', { method: 'POST', body: {
-        day: date, new_rating: data.rating, new_feeling: data.feeling, new_note: data.note
-      }});
-      journal[date] = data;
-      render();
-      status.textContent = 'Entrada guardada.';
     }
   }, kind === 'login' ? 'No se pudo entrar. Comprueba tus datos y la conexión.' : 'No se pudo guardar. Se conserva el formulario.');
 });
@@ -519,7 +512,9 @@ document.addEventListener('click', event => {
   run(async () => {
     if ('recipe' in controls) {
       const [recipeDay, slot] = controls.recipe.split('-').map(Number);
-      openRecipe(recipeDay, slot, control);
+      showRecipe(recipeDay, slot, control);
+    } else if ('plateReview' in controls) {
+      showRecipe(day, Number(controls.plateReview), control, true);
     } else if ('artwork' in controls) {
       showArtwork(controls.artwork, control);
     } else if ('profile' in controls) {
@@ -530,7 +525,7 @@ document.addEventListener('click', event => {
       day = 0;
       await go('menu');
       const slot = controls.breakfast === 'jurgi' ? 0 : 1;
-      openRecipe(day, slot, view.querySelector('.recipes [data-recipe="0-' + slot + '"]'));
+      showRecipe(day, slot, view.querySelector('.recipes [data-recipe="0-' + slot + '"]'));
     } else if ('shortcut' in controls) {
       week = 'japon';
       day = 0;
@@ -548,11 +543,6 @@ document.addEventListener('click', event => {
       day = 0;
       await go('menu');
     } else if ('day' in controls) {
-      const form = view.querySelector('[data-form="journal"]');
-      if (form && [...form.elements].some(field => 'defaultValue' in field
-        ? field.value !== field.defaultValue : field.tagName === 'SELECT' &&
-          field.value !== [...field.options].find(option => option.defaultSelected)?.value) &&
-        !confirm('¿Cambiar de día sin guardar la entrada?')) return;
       const strip = view.querySelector('.days');
       const scroll = strip?.scrollLeft;
       day = Number(controls.day);
@@ -612,11 +602,13 @@ document.addEventListener('click', event => {
           prompt('Copia la lista de compra', text);
         }
       }
-    } else if ('delete' in controls) {
-      if (!confirm('¿Borrar la entrada de este día?')) return;
-      await backend.api('journal?entry_date=eq.' + dates[day], { method: 'DELETE', minimal: true });
-      delete journal[dates[day]];
+    } else if ('deleteHistory' in controls) {
+      const date = controls.deleteHistory;
+      if (!confirm('¿Borrar la entrada anterior de este día?')) return;
+      await backend.api('journal?entry_date=eq.' + encodeURIComponent(date), { method: 'DELETE', minimal: true });
+      delete journal[date];
       render();
+      if (view.querySelector('details.weekly-index')) view.querySelector('details.weekly-index').open = true;
       status.textContent = 'Entrada borrada.';
     } else if ('export' in controls) {
       const url = URL.createObjectURL(new Blob([JSON.stringify(journal, null, 2)], { type: 'application/json' }));
@@ -630,6 +622,7 @@ document.addEventListener('click', event => {
       profile = undefined;
       items = {};
       journal = {};
+      reviews = [];
       const closing = backend.logout();
       await go('inicio');
       await closing;
@@ -647,7 +640,7 @@ function openLinkedRecipe() {
   week = 'japon';
   page = 'menu';
   render();
-  openRecipe(...linked);
+  showRecipe(...linked);
 }
 
 try {

@@ -766,6 +766,33 @@ body[data-page="guia"] #view { width: 100%; max-width: none; padding: 0; }
   }
   textarea, input:not([type="checkbox"]):not([type="radio"]) { cursor: url('./cursor-spark-text.svg') 12 14, text; }
 }
+
+.diary-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.diary-plate { overflow: hidden; min-width: 0; padding: 0; margin: 0; border-radius: .45rem; }
+.diary-plate > img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.diary-plate-body, .recipe-reviews { padding: clamp(1rem, 3vw, 1.6rem); }
+.diary-plate h2 { margin: .45rem 0 1rem; color: var(--edition-ink); }
+.diary-plate-body > .pill { margin-top: .9rem; }
+.plate-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.plate-review {
+  padding: .65rem .75rem;
+  border-radius: .4rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--character-paper) 24%, var(--paper));
+}
+.plate-review-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .4rem; }
+.plate-score { color: var(--character-ink); }
+.plate-note { margin: .45rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.recipe-reviews { scroll-margin-top: 4.5rem; border-top: 1px solid var(--line); }
+.recipe-reviews > header { margin-bottom: .85rem; }
+.recipe-reviews h3 { margin: .35rem 0 .7rem; }
+.recipe-reviews form { max-width: none; }
+.recipe-reviews .private-plate { background: #e8eed5; border-color: #b7c676; }
+.review-message:empty { display: none; }
+.review-message { margin: .55rem 0 0; color: var(--edition-ink); font-size: .9rem; }
+@media (max-width: 650px) {
+  .diary-plates { grid-template-columns: 1fr; }
+}
 @media (max-width: 650px) {
   .guide-layout { min-height: 100vh; min-height: 100dvh; }
   .guide-layout .entry-art { aspect-ratio: 4 / 3; }

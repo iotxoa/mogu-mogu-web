@@ -2,6 +2,7 @@ import { days, meals, bases } from './menu.js';
 import { foodByDay, foodIllustration } from './food-art.js';
 import { openArtwork } from './artwork-viewer.js';
 import { icon } from './art.js';
+import { mountPlateReviews } from './plate-reviews.js';
 
 export const mealLabels = [
   'Desayuno de Jurgi · para llevar', 'Desayuno de Irati', 'Comida · 2 raciones', 'Cena · 2 raciones'
@@ -78,7 +79,7 @@ function updateCounter() {
   dialog.querySelector('#recipe-counter').textContent = count + ' de ' + active.steps.length + ' pasos';
 }
 
-export function openRecipe(day, slot, source) {
+export function openRecipe(day, slot, source, reviewSession = {}, jumpToReviews = false) {
   active = recipe(day, slot);
   opener = source;
   if (!progress.has(active.key)) progress.set(active.key, new Set());
@@ -98,6 +99,7 @@ export function openRecipe(day, slot, source) {
           <button type="button" class="pill icon-button" data-recipe-action="print" aria-label="Imprimir o guardar como PDF" title="Imprimir o guardar como PDF">${icon('print')}</button>
           <button type="button" class="pill icon-button" data-recipe-action="share" aria-label="Compartir receta" title="Compartir receta">${icon('share')}</button>
           <button type="button" class="pill icon-button" data-recipe-action="art" aria-label="Ver ilustración" title="Ver ilustración">${icon('photo')}</button>
+          <button type="button" class="pill" data-recipe-action="reviews">Valoraciones</button>
         </div>
         <p id="recipe-feedback" role="status"></p>
       </div>
@@ -110,12 +112,22 @@ export function openRecipe(day, slot, source) {
         <ol>${checkRows(active.steps, 'step', selected)}</ol>
       </details>
       ${active.bases.length ? '<details class="recipe-section recipe-bases"><summary>Bases del domingo</summary>' + baseNotes(active) + '</details>' : ''}
-    </div>`;
+    </div>
+    <section class="recipe-reviews" aria-label="Valoraciones del plato">Cargando valoraciones…</section>`;
   printable.innerHTML = printLayout(active);
   updateCounter();
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   document.body.classList.add('recipe-open');
+  const reviews = dialog.querySelector('.recipe-reviews');
+  void mountPlateReviews(reviews, day, slot, reviewSession);
+  if (jumpToReviews) focusReviews(reviews);
+}
+
+function focusReviews(reviews) {
+  reviews.tabIndex = -1;
+  reviews.scrollIntoView?.({ block: 'start' });
+  reviews.focus({ preventScroll: true });
 }
 
 export function closeRecipe() {
@@ -176,6 +188,7 @@ dialog.addEventListener('click', event => {
   if (action === 'close') closeRecipe();
   if (action === 'print') window.print();
   if (action === 'share') void shareRecipe();
+  if (action === 'reviews') focusReviews(dialog.querySelector('.recipe-reviews'));
   if (action === 'art') {
     openArtwork([{ src: dialog.querySelector('.recipe-art img').src, title: active.title }], 0, control);
   }
