@@ -790,8 +790,28 @@ body[data-page="guia"] #view { width: 100%; max-width: none; padding: 0; }
 .recipe-reviews .private-plate { background: #e8eed5; border-color: #b7c676; }
 .review-message:empty { display: none; }
 .review-message { margin: .55rem 0 0; color: var(--edition-ink); font-size: .9rem; }
+.home-prep {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+}
+.home-prep h2 { margin: .45rem 0; }
+.home-prep p { margin-bottom: 0; }
+.prep-days { margin-top: 1.1rem; }
+body[data-page="vispera"] .day-heading span {
+  display: block;
+  margin-top: .35rem;
+  font: 650 1rem/1.35 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.prep-dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.prep-dishes .check + .pill { margin-top: .55rem; }
+.recipe-vigil { grid-column: 1 / -1; background: #e9efcf; border-color: #b7c881; }
 @media (max-width: 650px) {
-  .diary-plates { grid-template-columns: 1fr; }
+  .diary-plates, .prep-dishes { grid-template-columns: 1fr; }
 }
 @media (max-width: 650px) {
   .guide-layout { min-height: 100vh; min-height: 100dvh; }

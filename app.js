@@ -4,6 +4,7 @@ import { foodByDay, foodIllustration } from './food-art.js';
 import { mealLabels as labels, linkedRecipe, openRecipe, closeRecipe } from './recipe.js';
 import { openArtwork } from './artwork-viewer.js';
 import { mealDates, reviewCards, sampleReviews, weekReviews } from './plate-reviews.js';
+import { carryCare, carrySource, currentEvening, eveningPrep, riceCare, riceSource } from './evening-prep.js';
 
 let backend;
 const view = document.querySelector('#view');
@@ -19,6 +20,7 @@ const escape = (value) => String(value ?? '').replace(/[&<>"']/g, char => symbol
 let page = 'inicio';
 let week = 'japon';
 let day = 0;
+let evening = currentEvening();
 let guideStep = 0;
 const defaultPreferences = { start_page: 'menu', menu_overview: false };
 const shortcuts = { menu: 'Abrir el menú de Japón', compra: 'Abrir la compra de Japón', cocina: 'Abrir Cocina de Japón' };
@@ -111,6 +113,9 @@ function home() {
     '<p class="lede">Dos bichos, cuatro destinos y muchas cosas ricas.</p><div class="actions">' +
     button(shortcut, 'shortcut') + button('Explorar semanas', 'jump', 'editions') +
     '</div></div><div class="landing-tools">' + photoButton('Ver ilustración de bienvenida', 'duo') + '</div></section>' +
+    '<section class="landing-section home-prep"><div><p class="eyebrow">Japón · Plan de víspera</p>' +
+    '<h2>Deja listo lo de mañana</h2><p>El desayuno de Jurgi, la comida para dos y lo que hay que pasar a la nevera.</p></div>' +
+    button('Ver plan de víspera', 'page', 'vispera') + '</section>' +
     '<section class="landing-section" id="editions" tabindex="-1" aria-labelledby="editions-title">' +
     '<div class="landing-section-head"><h2 id="editions-title">Elige una semana</h2>' +
     photoButton('Ver las portadas', 'japon') + '</div><div class="destinations">' + themes.map(theme =>
@@ -185,7 +190,8 @@ function menu() {
       '<li><button type="button" data-recipe="' + index + '-' + slot + '"><small>' + meal +
       '</small><span>' + meals[index][slot] + '</span></button></li>').join('') + '</ul></section>').join('') +
     '</div></details>';
-  return (profile?.menu_overview ? overview : '') +
+  return button('Preparar ' + days[day].toLowerCase() + ' la víspera', 'prep-evening', String(day)) +
+    (profile?.menu_overview ? overview : '') +
     '<div class="menu-index"><div class="tabs days" aria-label="Días de la semana">' + days.map((label, index) =>
     '<button data-day="' + index + '" aria-pressed="' + (index === day) + '">' + label + '</button>').join('') +
     '</div></div><h2 class="day-heading">' + days[day] + '</h2><div class="recipes">' +
@@ -215,13 +221,44 @@ function shopping() {
 function kitchen() {
   const complete = tasks.reduce((sum, _, i) => sum + Number(Boolean(items['t' + i + 'a'])) +
     Number(Boolean(items['t' + i + 'b'])), 0);
-  return '<p>Domingo · 120–150 min · dos personas · sin horno</p><div class="groups">' +
+  return '<p class="notice">El domingo hacéis las bases y dejáis también listo lo del lunes. Después, preparáis el desayuno y la comida de mañana cada víspera.</p>' +
+    button('Abrir plan de víspera', 'page', 'vispera') +
+    '<p>Domingo · 120–150 min para las bases · dos personas · sin horno</p><div class="groups">' +
     bases.map(([code, title, time, instructions, allotment]) =>
       card(title, '<p class="eyebrow">' + code + ' · ' + time + '</p><p>' + instructions + '</p><p><strong>' + allotment + '</strong></p>')).join('') +
     '</div><h2>Reparto de tareas</h2><p>' + complete + ' de ' + tasks.length * 2 + ' completadas</p>' +
     tasks.map(([time, irati, jurgi], i) => card(time + ' min', checklist('t' + i + 'a', 'Irati · ' + irati) +
       checklist('t' + i + 'b', 'Jurgi · ' + jurgi))).join('') +
     '<p class="notice">Enfría cada preparación en recipientes poco profundos y guárdala en frío dentro de las dos horas siguientes a la cocción. Etiqueta los táperes al repartirlos.</p>';
+}
+
+function prepPage() {
+  const plan = eveningPrep[evening];
+  const canCheck = Boolean(profile) || !backend.configured;
+  const ready = (slot, label) => canCheck
+    ? checklist('d' + (20 + evening * 2 + slot), label)
+    : '';
+  return '<header class="journal-banner prep-banner"><div><p class="eyebrow">Japón · Cocina</p><h1>Plan de víspera</h1>' +
+    '<p>Elige la noche en que preparas los táperes. El menú es el del día siguiente.</p></div>' +
+    (profile && backend.configured ? button('Actualizar tareas', 'sync') :
+      backend.configured && !signedIn ? button('Entrar para marcar tareas', 'page', 'cuenta') : '') + '</header>' +
+    '<div class="tabs days prep-days" aria-label="Noches de preparación">' +
+    eveningPrep.map((entry, index) => '<button data-evening="' + index + '" aria-pressed="' +
+      (index === evening) + '">' + entry.evening + '</button>').join('') + '</div>' +
+    '<h2 class="day-heading">' + plan.evening + ' por la noche <span>Para ' + days[evening].toLowerCase() + '</span></h2>' +
+    '<div class="prep-dishes">' +
+    card(meals[evening][0], '<p class="eyebrow">Desayuno de Jurgi · 1 ración</p><p>' + plan.breakfast +
+      '</p>' + ready(0, 'Desayuno listo') + button('Abrir receta', 'prep-dish', '0')) +
+    card(meals[evening][2], '<p class="eyebrow">Comida · 2 raciones</p><p>' + plan.lunch +
+      '</p>' + ready(1, 'Comida lista') + button('Abrir receta', 'prep-dish', '2')) + '</div>' +
+    '<details class="weekly-index" open><summary>Al día siguiente</summary><p>' + plan.nextLunch +
+      '</p><p>' + carryCare + '</p><p><a href="' + carrySource + '">Guía para llevar comida al trabajo</a></p></details>' +
+    (plan.rice ? '<details class="weekly-index" open><summary>Cómo guardar el arroz</summary><p>' + riceCare +
+      '</p><p><a href="' + riceSource + '">Guía para enfriar y recalentar arroz</a></p></details>' : '') +
+    '<details class="weekly-index"><summary>Si Irati también necesita dejar su desayuno listo</summary><p>' +
+    plan.irati + '</p>' + button('Abrir receta', 'prep-dish', '1') + '</details>' +
+    '<details class="weekly-index"><summary>Repaso de táperes</summary><p>' +
+    (evening === 1 ? 'A1 para la sopa del martes. ' : '') + thaw[evening][1] + '</p></details>';
 }
 
 function pantry() {
@@ -306,7 +343,7 @@ function loginView() {
 
 function render() {
   const theme = themes.find(value => value.id === week);
-  const isWeek = Object.hasOwn(pages, page) && page !== 'inicio';
+  const isWeek = page === 'vispera' || (Object.hasOwn(pages, page) && page !== 'inicio');
   document.body.dataset.theme = isWeek ? week : 'casa';
   document.body.dataset.page = page;
   const displayName = profile?.persona === 'jurgi' ? 'Jurgi' : 'Irati';
@@ -315,13 +352,15 @@ function render() {
     : button(page === 'cuenta' ? 'Inicio' : 'Probar entrada', 'page', page === 'cuenta' ? 'inicio' : 'cuenta');
   nav.hidden = page === 'guia' || (page === 'cuenta' && !signedIn);
   nav.innerHTML = Object.entries(pages).map(([id, name]) =>
-    '<button data-page="' + id + '" aria-label="' + name + '"' + (id === page ? ' aria-current="page"' : '') + '>' + icon(id) +
+    '<button data-page="' + id + '" aria-label="' + name + '"' +
+    (id === page || (page === 'vispera' && id === 'cocina') ? ' aria-current="page"' : '') + '>' + icon(id) +
     '<span aria-hidden="true">' + name + '</span></button>').join('');
   if (page === 'inicio') view.innerHTML = home();
   else if (page === 'guia') view.innerHTML = guide();
   else if (page === 'cuenta') view.innerHTML = loginView();
   else if (page === 'perfil') view.innerHTML = characterProfile();
   else if (page === 'diario') view.innerHTML = diary();
+  else if (page === 'vispera') view.innerHTML = prepPage();
   else {
     const cover = destination(theme.id);
     const coverClass = page === 'menu' ? ' edition-front' : '';
@@ -358,7 +397,8 @@ async function go(next) {
     day = 0;
     if (profile) await Promise.all([loadJournal(), weekReviews(backend.api).then(rows => { reviews = rows; })]);
   }
-  if (profile && backend.configured && week === 'japon' && ['compra', 'cocina', 'despensa'].includes(next)) {
+  if (next === 'vispera') week = 'japon';
+  if (profile && backend.configured && week === 'japon' && ['compra', 'cocina', 'despensa', 'vispera'].includes(next)) {
     await loadItems();
   }
   page = next;
@@ -514,6 +554,18 @@ document.addEventListener('click', event => {
     if ('recipe' in controls) {
       const [recipeDay, slot] = controls.recipe.split('-').map(Number);
       showRecipe(recipeDay, slot, control);
+    } else if ('prepEvening' in controls) {
+      evening = Number(controls.prepEvening);
+      await go('vispera');
+    } else if ('evening' in controls) {
+      const strip = view.querySelector('.prep-days');
+      const scroll = strip.scrollLeft;
+      evening = Number(controls.evening);
+      render();
+      view.querySelector('.prep-days').scrollLeft = scroll;
+      view.querySelector('[data-evening="' + evening + '"]').focus({ preventScroll: true });
+    } else if ('prepDish' in controls) {
+      showRecipe(evening, Number(controls.prepDish), control);
     } else if ('plateReview' in controls) {
       showRecipe(day, Number(controls.plateReview), control, true);
     } else if ('artwork' in controls) {
@@ -662,8 +714,9 @@ try {
     }
   }
   render();
+  const initialView = new URLSearchParams(location.search).get('vista');
   if (linkedRecipe()) openLinkedRecipe();
-  else if (new URLSearchParams(location.search).get('vista') === 'diario') await run(() => go('diario'));
+  else if (initialView === 'diario' || initialView === 'vispera') await run(() => go(initialView));
   window.addEventListener('hashchange', openLinkedRecipe);
 } catch {
   view.textContent = 'Mogu Mogu no pudo arrancar. Revisa la configuración local de Supabase.';

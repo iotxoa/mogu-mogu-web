@@ -3,6 +3,7 @@ import { foodByDay, foodIllustration } from './food-art.js';
 import { openArtwork } from './artwork-viewer.js';
 import { icon } from './art.js';
 import { mountPlateReviews } from './plate-reviews.js';
+import { prepForRecipe, riceCare, riceSource } from './evening-prep.js';
 
 export const mealLabels = [
   'Desayuno de Jurgi · para llevar', 'Desayuno de Irati', 'Comida · 2 raciones', 'Cena · 2 raciones'
@@ -38,7 +39,8 @@ function recipe(day, slot) {
   return {
     key, slot, day, title: meals[day][slot], ingredients,
     steps: extras[key] || instructions.map(step => step.replace(/\.?$/, '.')),
-    bases: bases.filter(([letter]) => letters.includes(letter))
+    bases: bases.filter(([letter]) => letters.includes(letter)),
+    prep: prepForRecipe(day, slot)
   };
 }
 
@@ -65,9 +67,17 @@ function checkRows(values, section, selected) {
   }).join('');
 }
 
+function prepNotes(model) {
+  const prep = model.prep;
+  return '<p><strong>' + prep.evening + ' por la noche.</strong> ' + prep.task + '</p>' +
+    (prep.next ? '<p><strong>Al día siguiente.</strong> ' + prep.next + '</p>' : '') +
+    (prep.rice ? '<p>' + riceCare + ' <a href="' + riceSource + '">Guía para guardar el arroz</a></p>' : '');
+}
+
 function printLayout(model) {
   return `<header><div><p>Mogu Mogu · Japón · ${days[model.day]}</p><h1>${model.title}</h1>
     <p>${mealLabels[model.slot]}</p></div>${image(model)}</header>
+    ${model.prep ? '<h2>La víspera</h2>' + prepNotes(model) : ''}
     <h2>Ingredientes</h2><ul>${model.ingredients.map(value => '<li>' + value + '</li>').join('')}</ul>
     <h2>Preparación</h2><ol>${model.steps.map(value => '<li>' + value + '</li>').join('')}</ol>
     ${baseNotes(model)}`;
@@ -105,6 +115,7 @@ export function openRecipe(day, slot, source, reviewSession = {}, jumpToReviews 
       </div>
     </div>
     <div class="recipe-content">
+      ${active.prep ? '<details class="recipe-section recipe-vigil" open><summary>La víspera</summary>' + prepNotes(active) + '</details>' : ''}
       <details class="recipe-section" open><summary>Ingredientes</summary>
         <ul>${checkRows(active.ingredients, 'item', selected)}</ul>
       </details>
@@ -156,6 +167,8 @@ async function shareRecipe() {
     const text = [
       active.title, 'Mogu Mogu · Japón · ' + days[active.day], '', 'Ingredientes',
       ...active.ingredients.map(value => '• ' + value),
+      ...(active.prep ? ['', 'La víspera · ' + active.prep.evening, active.prep.task,
+        active.prep.next, ...(active.prep.rice ? [riceCare] : [])].filter(Boolean) : []),
       '', 'Preparación', ...active.steps.map((value, index) => (index + 1) + '. ' + value),
       ...active.bases.flatMap(([code, title, time, instructions, allotment]) =>
         ['', 'Base ' + code + ' · ' + title, time + '. ' + instructions, allotment])
