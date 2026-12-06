@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e7">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Mogu Mogu · Mesa para dos</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <button class="wordmark" data-page="inicio">mogu mogu<span>.</span></button>
+    <div id="account"></div>
+  </header>
+  <main id="view" tabindex="-1"><p>Cargando Mogu Mogu…</p></main>
+  <div id="status" role="status" aria-live="polite"></div>
+  <nav id="nav" aria-label="Navegación principal"></nav>
+  <dialog id="recipe" aria-labelledby="recipe-title"></dialog>
+  <dialog id="artwork-viewer" aria-labelledby="artwork-title">
+    <header class="artwork-toolbar">
+      <p aria-live="polite"><strong id="artwork-title"></strong><small class="artwork-count"></small></p>
+      <div class="artwork-controls">
+        <button type="button" class="pill" data-art-action="previous">Anterior</button>
+        <button type="button" class="pill" data-art-action="next">Siguiente</button>
+        <button type="button" class="pill" data-art-action="zoom" aria-pressed="false">Zoom</button>
+        <button type="button" class="pill" data-art-action="close" autofocus>Cerrar</button>
+      </div>
+    </header>
+    <div class="artwork-stage"><img alt=""></div>
+  </dialog>
+  <main id="print-recipe"></main>
+  <noscript>Activa JavaScript para abrir el menú y las listas.</noscript>
+</body>
+</html>
