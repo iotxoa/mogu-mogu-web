@@ -253,6 +253,7 @@ function prepPage() {
     eveningPrep.map((entry, index) => '<button data-evening="' + index + '" aria-pressed="' +
       (index === evening) + '">' + entry.evening + '</button>').join('') + '</div>' +
     '<h2 class="day-heading">' + plan.evening + ' por la noche <span>Para ' + days[evening].toLowerCase() + '</span></h2>' +
+    '<p class="notice">Con las bases ya hechas, cuece el arroz para cada plato cuando toque. Si una base cocinada lleva más de 48 horas en la nevera, usa una nueva. El arroz cocido tiene un plazo de 24 horas.</p>' +
     '<div class="prep-dishes">' +
     card(meals[evening][0], '<p class="eyebrow">Desayuno de Jurgi · 1 ración</p><p>' + plan.breakfast +
       '</p>' + ready(0, 'Desayuno listo') + button('Abrir receta', 'prep-dish', '0')) +
@@ -272,7 +273,7 @@ function pantry() {
   return '<div class="groups">' +
     card('Ya tenemos', '<p>250 g de fideos, 500 g de avena, 1,2 kg de pan, aceite, sal, perejil y canela.</p>') +
     card('Nevera', '<p>Para el lunes, guarda la crema de calabaza de la cena, las verduras guisadas de la comida y las tortitas del desayuno.</p>') +
-    card('Congelador', '<p>Guarda los cuatro táperes de caldo, la crema de reserva, los dos curris, las verduras guisadas del miércoles y el jueves, la compota y las tortitas del jueves, el viernes y el sábado. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
+    card('Congelador', '<p>Para este menú, congela las bases que vayas a usar más tarde tras enfriarlas rápidamente. El curry es para sábado y domingo. Las verduras guisadas del miércoles y el caldo del jueves se usan si estaban congelados o si los preparas de nuevo. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
     card('Sobrantes previstos', '<p>140 g de arroz, 850 g de harina, 200 g de lentejas, 50 g de avena, 320 g de pan, 400 g de patatas, 50 g de zanahorias y 1 huevo. Antes de desayunos libres y meriendas.</p>') +
     '</div><h2>La noche anterior</h2><article>' +
     thaw.map(([when, what], index) => checklist('d' + index, when + ' · ' + what)).join('') +
