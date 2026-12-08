@@ -13,7 +13,7 @@ export const eveningPrep = [
     breakfast: 'Cuaja del todo una tortilla de 2 huevos, enfríala y monta el bocadillo con 100 g de pan. Envuélvelo, déjalo en la nevera y deja una mandarina junto a la bolsa.',
     lunch: 'Cuece 180 g de arroz en seco, cuaja 4 huevos y cocina 200 g de espinacas. Reparte todo en dos táperes poco profundos, enfría rápido y refrigera.',
     nextLunch: 'Lleva el arroz con huevo y espinacas frío en la bolsa. Puedes comerlo frío o calentarlo una sola vez.',
-    irati: 'Deja 200 g de yogur en la nevera y prepara aparte 30 g de avena y un plátano entero. Mezcla al comer.',
+    irati: 'Mezcla 50 g de avena, 150 g de yogur y 50 ml de leche en un tarro. Guárdalo en la nevera y añade una ración de compota de manzana al comer. Si ya es martes, puedes mezclarlo todo al momento.',
     rice: true
   },
   {
@@ -21,7 +21,7 @@ export const eveningPrep = [
     breakfast: 'Pasa la compota del miércoles a la nevera. Mezcla en un tarro 50 g de avena, 150 g de yogur y 50 ml de leche. Guarda el tarro en frío y añade la compota por la mañana si sigue descongelándose.',
     lunch: 'Pasa el curry del miércoles del congelador a la nevera. Cuece 160 g de arroz en seco, enfríalo rápido en dos porciones y refrigéralo separado del curry.',
     nextLunch: 'Comprueba que el curry esté descongelado antes de repartirlo. Lleva arroz y curry en frío y caliéntalos juntos una sola vez si tienes microondas. Si no está descongelado, termina de descongelarlo con el microondas justo antes de calentarlo y comerlo.',
-    irati: 'Puedes dejar los huevos completamente cuajados y el pan y la fruta listos, con el huevo en la nevera.',
+    irati: 'Prepara tu propio tarro con 50 g de avena, 150 g de yogur y 50 ml de leche. Déjalo en la nevera y añade una ración de compota al desayunar. Si solo tienes un táper de compota del miércoles, usa una ración de la de merienda para el segundo tarro.',
     rice: true
   },
   {
@@ -29,7 +29,7 @@ export const eveningPrep = [
     breakfast: 'Prepara el bocadillo con 100 g de pan y 100 g de queso fresco. Envuélvelo, refrigéralo y deja una pieza de fruta a mano.',
     lunch: 'Cocina los 125 g de fideos con 200 g de tofu, 200 g de calabacín y 150 g de zanahoria. Reparte el yakisoba en dos táperes, enfría rápido y guarda en la nevera.',
     nextLunch: 'Se puede llevar y comer frío. Si prefieres calentarlo, remueve para que esté bien caliente en el centro.',
-    irati: 'Deja pesados 50 g de avena y preparados la leche, el plátano y la canela. Si necesitas llevártelo, cuece el porridge esta noche y refrigéralo.',
+    irati: 'Pasa cuatro tortitas del congelador a la nevera. Si ya habías hecho la tanda original y solo quedan las de viernes y sábado, haz una tanda extra de ocho para cubrir tus dos desayunos. La receta indica las cantidades.',
     rice: false
   },
   {
@@ -37,7 +37,7 @@ export const eveningPrep = [
     breakfast: 'Pasa las tortitas del viernes del congelador a la nevera. Deja preparados un bote con 125 g de yogur y una pieza de fruta.',
     lunch: 'Cuece 180 g de arroz en seco, guisa la berenjena hasta que esté tierna y añade 200 g de tofu. Porciona en dos táperes poco profundos, enfría rápido y refrigera.',
     nextLunch: 'Lleva la ración fría para comerla fuera. Si hay microondas, puedes recalentarla una sola vez.',
-    irati: 'Deja medidos el pan y el queso fresco, con la fruta a mano. Si vas a salir, lleva el queso en frío.',
+    irati: 'Pasa tus cuatro tortitas del viernes a la nevera. Deja 125 g de yogur en un bote aparte y una pieza de fruta a mano.',
     rice: true
   },
   {

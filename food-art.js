@@ -1,9 +1,9 @@
 export const foodByDay = [
   ['pancakes', 'cheese', 'donburi', 'pumpkin'],
-  ['eggSandwich', 'yogurt', 'spinachRice', 'noodleSoup'],
-  ['compote', 'eggToast', 'curry', 'onigiri'],
-  ['cheeseSandwich', 'porridge', 'yakisoba', 'nimono'],
-  ['pancakes', 'cheese', 'aubergine', 'okayu'],
+  ['eggSandwich', 'compote', 'spinachRice', 'noodleSoup'],
+  ['compote', 'compote', 'curry', 'onigiri'],
+  ['cheeseSandwich', 'pancakes', 'yakisoba', 'nimono'],
+  ['pancakes', 'pancakes', 'aubergine', 'okayu'],
   ['pancakes', 'yogurt', 'chahan', 'okonomiyaki'],
   ['compote', 'cheese', 'curry', 'tofuSoup']
 ];

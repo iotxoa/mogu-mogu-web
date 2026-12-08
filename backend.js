@@ -17,12 +17,30 @@ function allowedConfiguration() {
 
 export const configured = allowedConfiguration();
 let session;
+let refreshing;
 const storageKey = 'mogu-mogu.session';
 
 function remember(value) {
   session = value;
-  if (value) sessionStorage.setItem(storageKey, JSON.stringify(value));
-  else sessionStorage.removeItem(storageKey);
+  try {
+    if (value) localStorage.setItem(storageKey, JSON.stringify(value));
+    else localStorage.removeItem(storageKey);
+    sessionStorage.removeItem(storageKey);
+  } catch {
+    // Keep the current login usable if the browser blocks storage.
+    try {
+      if (value) sessionStorage.setItem(storageKey, JSON.stringify(value));
+      else sessionStorage.removeItem(storageKey);
+    } catch { /* The session remains available in memory. */ }
+  }
+}
+
+function storedSession(storage) {
+  try {
+    return JSON.parse(globalThis[storage].getItem(storageKey) || 'null');
+  } catch {
+    return null;
+  }
 }
 
 async function request(path, { method = 'GET', body, token, minimal = false, representation = false } = {}) {
@@ -48,35 +66,51 @@ function recordTokens(result) {
   remember({
     access_token: result.access_token,
     refresh_token: result.refresh_token,
-    expires_at: Date.now() + result.expires_in * 1000
+    expires_at: Date.now() + result.expires_in * 1000,
+    user_id: result.user?.id
   });
 }
 
 export async function restore() {
   if (!configured) return false;
-  try {
-    session = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-  } catch {
-    remember(null);
-  }
+  session = storedSession('localStorage') || storedSession('sessionStorage');
+  if (session) remember(session);
   return Boolean(session);
 }
 
-async function token() {
-  if (!session) throw new Error('Inicia sesión.');
+async function refreshSession() {
+  if (!session) return;
+  const saved = storedSession('localStorage');
+  if (session.user_id && saved?.user_id === session.user_id && saved.expires_at > session.expires_at) {
+    session = saved;
+  }
   if (session.expires_at < Date.now() + 60000) {
+    const previous = session;
     try {
-      recordTokens(await request('/auth/v1/token?grant_type=refresh_token', {
-        method: 'POST', body: { refresh_token: session.refresh_token }
-      }));
+      const result = await request('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', body: { refresh_token: previous.refresh_token }
+      });
+      if (session === previous) recordTokens(result);
     } catch (error) {
-      if ([400, 401, 403].includes(error.status)) {
+      if (session === previous && [400, 401, 403].includes(error.status)) {
         remember(null);
         error.status = 401;
       }
       throw error;
     }
   }
+}
+
+async function token() {
+  if (session && session.expires_at < Date.now() + 60000) {
+    if (!refreshing) {
+      const locks = globalThis.navigator?.locks;
+      refreshing = (locks ? locks.request(storageKey, refreshSession) : refreshSession())
+        .finally(() => { refreshing = undefined; });
+    }
+    await refreshing;
+  }
+  if (!session) throw new Error('Inicia sesión.');
   return session.access_token;
 }
 

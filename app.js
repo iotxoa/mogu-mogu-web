@@ -272,8 +272,8 @@ function pantry() {
   return '<div class="groups">' +
     card('Ya tenemos', '<p>250 g de fideos, 500 g de avena, 1,2 kg de pan, aceite, sal, perejil y canela.</p>') +
     card('Nevera', '<p>Para el lunes, guarda la crema de calabaza de la cena, las verduras guisadas de la comida y las tortitas del desayuno.</p>') +
-    card('Congelador', '<p>Guarda los cuatro táperes de caldo, la crema de reserva, los dos curris, las verduras guisadas del miércoles y el jueves, la compota y las tortitas del viernes y el sábado. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
-    card('Sobrantes previstos', '<p>140 g de arroz, 850 g de harina, 200 g de lentejas, 170 g de avena, 320 g de pan, 400 g de patatas, 50 g de zanahorias y 1 huevo. Antes de desayunos libres y meriendas.</p>') +
+    card('Congelador', '<p>Guarda los cuatro táperes de caldo, la crema de reserva, los dos curris, las verduras guisadas del miércoles y el jueves, la compota y las tortitas del jueves, el viernes y el sábado. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
+    card('Sobrantes previstos', '<p>140 g de arroz, 850 g de harina, 200 g de lentejas, 50 g de avena, 320 g de pan, 400 g de patatas, 50 g de zanahorias y 1 huevo. Antes de desayunos libres y meriendas.</p>') +
     '</div><h2>La noche anterior</h2><article>' +
     thaw.map(([when, what], index) => checklist('d' + index, when + ' · ' + what)).join('') +
     '</article><p class="notice">Descongela en la nevera. Para el chahan, cuece el arroz ese mismo día y saltéalo al terminar. Recalienta solo lo que vayáis a comer, hasta que esté bien caliente.</p>' +

@@ -13,6 +13,7 @@ function pancakes(day, fruit) {
       day === 'lunes'
         ? 'Cuando estén hechas las tortitas del domingo, separa cuatro para el desayuno del lunes. Enfríalas y guarda la ración en la nevera.'
         : 'La víspera, pasa las cuatro tortitas del ' + day + ' del congelador a la nevera. Déjalas en el recipiente hasta la mañana siguiente.',
+      'Si te faltan cuatro tortitas, tritura 50 g de avena con un plátano y un huevo. Haz cuatro montoncitos en una sartén ligeramente aceitada a fuego medio-bajo. Cocina 2–3 minutos por la primera cara y 1–2 por la otra, hasta que el centro esté cuajado. Para ocho, dobla las cantidades.',
       'Pon el yogur en un bote con tapa y lleva la fruta aparte. Así las tortitas no se empapan.',
       'Para desayunar, moja las tortitas en el yogur o ponlo encima en el último momento. Si las llevas, mantén el yogur y las tortitas en frío.'
     ],
@@ -26,7 +27,7 @@ function overnightJar(day) {
     [
       'La víspera, mezcla la avena, el yogur y la leche en un tarro con tapa. Pasa el táper de compota del congelador a la nevera.',
       'Remueve hasta que no queden copos secos en el fondo. Cierra el tarro y déjalo en la nevera toda la noche.',
-      'Por la mañana, añade la compota ya descongelada y remueve. La avena estará blanda y cremosa. Si la quieres más suelta, añade un chorrito de leche.'
+      'Por la mañana, añade la compota ya descongelada y remueve. La avena estará blanda y cremosa. Si lo preparas el mismo día, puedes mezclarlo todo y comerlo al momento: los copos quedarán más firmes.'
     ],
     ['E']
   );
@@ -95,13 +96,7 @@ export const cookingDetails = [
         'Enfría la tortilla rápidamente en un plato limpio y guárdala en la nevera. Cuando esté fría, monta el bocadillo y refrigéralo envuelto. La mandarina va aparte.'
       ]
     ),
-    dish(
-      ['200 g de yogur natural', '1 plátano', '30 g de avena'],
-      [
-        'Pon el yogur en un bol o tarro frío. Pesa la avena y pela y corta el plátano en rodajas justo cuando vayas a comer.',
-        'Mezcla la avena con el yogur y pon el plátano encima. Si te lo llevas, guarda la avena seca y el plátano entero por separado hasta el desayuno.'
-      ]
-    ),
+    overnightJar('martes'),
     dish(
       ['180 g de arroz redondo seco', '4 huevos', '200 g de espinacas congeladas', '2 cucharaditas de aceite de oliva', 'Salsa de soja opcional'],
       [
@@ -125,14 +120,7 @@ export const cookingDetails = [
   // Miércoles
   [
     overnightJar('miércoles'),
-    dish(
-      ['80 g de pan', '2 huevos', '1 pieza de fruta', '1 cucharadita de aceite de oliva', 'Una pizca de sal'],
-      [
-        'Tuesta el pan. Bate los huevos con una pizca de sal y calienta el aceite a fuego medio-bajo.',
-        'Añade los huevos y remueve despacio con una espátula. Apaga el fuego cuando todo esté cuajado y no quede huevo líquido en la sartén.',
-        'Reparte el revuelto sobre el pan y sirve la fruta aparte. Si te lo llevas, enfría el huevo y guárdalo refrigerado por separado.'
-      ]
-    ),
+    overnightJar('miércoles'),
     curry('miércoles', 160),
     dish(
       ['180 g de arroz redondo seco', '4 huevos', '2 raciones de verduras guisadas (nimono) · táper del miércoles', '1 cucharadita de aceite de oliva', '1 hoja de nori opcional', 'Sal'],
@@ -154,14 +142,7 @@ export const cookingDetails = [
         'Reparte el queso en lonchas gruesas y envuelve el bocadillo. Guárdalo en la nevera. Deja la fruta apartada y saca el bocadillo al salir.'
       ]
     ),
-    dish(
-      ['50 g de copos de avena', '250 ml de leche o bebida de soja', '1 plátano', 'Canela al gusto'],
-      [
-        'Pon la avena y la leche fría en un cazo. Calienta a fuego medio y remueve desde el fondo para que no se pegue.',
-        'Cuando aparezcan las primeras burbujas, baja el fuego. Cocina unos 5 minutos removiendo a menudo. Está listo cuando los copos estén tiernos y la mezcla cubra la cuchara.',
-        'Añade el plátano en rodajas y la canela. Si se ha espesado más de lo que quieres, aligera con un chorrito de leche. Si lo preparas para llevar, enfríalo rápido y refrigéralo.'
-      ]
-    ),
+    pancakes('jueves', '1 pieza de fruta'),
     dish(
       ['125 g de fideos secos', '200 g de tofu firme', '200 g de calabacín', '150 g de zanahoria',
         '1 cucharada de aceite de oliva', '1–2 cucharaditas de soja opcional', 'Jengibre rallado al gusto'],
@@ -187,7 +168,7 @@ export const cookingDetails = [
   // Viernes
   [
     pancakes('viernes', '1 pieza de fruta'),
-    cheeseToast(true),
+    pancakes('viernes', '1 pieza de fruta'),
     dish(
       ['180 g de arroz redondo seco', '200 g de tofu firme', '1 berenjena grande', '1 cucharada de aceite de oliva',
         'Salsa de soja opcional', 'Jengibre rallado al gusto'],
@@ -309,16 +290,16 @@ export const batchDetails = {
     [
       'Pela las manzanas, quita el corazón y córtalas en dados de 1–2 cm. Ponlas en un cazo con el agua y la canela.',
       'Tapa y cuece a fuego medio-bajo unos 15–20 minutos. Destapa para remover a mitad. Si se seca antes de ablandarse, añade una cucharada de agua.',
-      'Cuando los trozos se aplasten sin esfuerzo con un tenedor, apaga y aplasta hasta la textura que prefieras. Enfría la compota y reparte una ración en «Compota · miércoles», otra en «Compota · domingo» y dos en «Compota · meriendas». Congela las que no vayas a tomar enseguida.'
+      'Cuando los trozos se aplasten sin esfuerzo con un tenedor, apaga y aplasta hasta la textura que prefieras. Enfría la compota y reparte una ración en «Compota · martes», dos en «Compota · miércoles» y una en «Compota · domingo». Congela las que no vayas a tomar enseguida.'
     ]
   ),
   F: dish(
-    ['150 g de avena', '3 plátanos', '3 huevos', 'Canela al gusto', 'Aceite de oliva para la sartén'],
+    ['250 g de avena', '5 plátanos', '5 huevos', 'Canela al gusto', 'Aceite de oliva para la sartén'],
     [
       'Tritura la avena con los plátanos pelados, los huevos y la canela. La masa tiene que caer despacio de una cuchara. Si se separa, remueve antes de formar cada tanda.',
       'Pinta una sartén antiadherente con aceite y ponla a fuego medio-bajo. Usa una cucharada colmada para cada tortita y deja espacio entre ellas para poder girarlas.',
       'Cocina unos 2–3 minutos por la primera cara, hasta que el borde se vea firme y puedas meter una espátula debajo sin romperlas. Gira y cocina otros 1–2 minutos. Si se tuestan antes de cuajar, baja el fuego.',
-      'Abre la primera y comprueba que el centro esté cuajado, sin masa líquida. Haz 12 en total y deja que se enfríen en una sola capa. Reparte cuatro en cada táper. Etiqueta los táperes «Tortitas · lunes», «Tortitas · viernes» y «Tortitas · sábado». Guarda el del lunes en la nevera y congela los otros dos.'
+      'Abre la primera y comprueba que el centro esté cuajado, sin masa líquida. Haz 20 en total y deja que se enfríen en una sola capa. Reparte cuatro en cada táper. Etiqueta los táperes «Tortitas · lunes», «Tortitas · jueves», dos como «Tortitas · viernes» y uno como «Tortitas · sábado». Guarda el del lunes en la nevera y congela los demás.'
     ]
   )
 };

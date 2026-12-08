@@ -2,10 +2,10 @@ export const days = ['Lunes 7', 'Martes 8', 'Miércoles 9', 'Jueves 10', 'Vierne
 
 export const meals = [
   ['Tortitas de avena', 'Tostadas de queso fresco', 'Donburi de tofu y verduras', 'Crema de calabaza y tamagoyaki'],
-  ['Bocadillo de tortilla', 'Yogur con plátano', 'Arroz con huevo y espinacas', 'Sopa de fideos y tofu'],
-  ['Tarro de avena y compota', 'Tostadas con huevo', 'Curry japonés suave', 'Onigiri con tortilla y verduras'],
-  ['Bocadillo de queso fresco', 'Porridge de canela', 'Fideos estilo yakisoba', 'Nimono con huevo'],
-  ['Tortitas de avena', 'Tostadas de queso fresco', 'Donburi de berenjena', 'Okayu de arroz y huevo'],
+  ['Bocadillo de tortilla', 'Avena con yogur y compota', 'Arroz con huevo y espinacas', 'Sopa de fideos y tofu'],
+  ['Tarro de avena y compota', 'Avena con yogur y compota', 'Curry japonés suave', 'Onigiri con tortilla y verduras'],
+  ['Bocadillo de queso fresco', 'Tortitas de avena', 'Fideos estilo yakisoba', 'Nimono con huevo'],
+  ['Tortitas de avena', 'Tortitas de avena', 'Donburi de berenjena', 'Okayu de arroz y huevo'],
   ['Tortitas de avena', 'Tostadas o yogur', 'Chahan de tofu y huevo', 'Okonomiyaki de calabacín'],
   ['Tarro de yogur y compota', 'Desayuno libre de despensa', 'Curry japonés con arroz', 'Sopa de verduras y tofu']
 ];
@@ -16,8 +16,8 @@ export const bases = [
   ['B', 'Crema de calabaza', '25–30 min', 'Dos raciones para el lunes y dos de reserva congeladas.'],
   ['C', 'Curry suave', '40–45 min', 'Dos raciones para el miércoles y dos para el domingo.'],
   ['D', 'Verduras guisadas (nimono)', '25–30 min', 'Dos raciones para cada día: lunes, miércoles y jueves.'],
-  ['E', 'Compota', '20–25 min', 'Una ración para el miércoles, otra para el domingo y dos para meriendas.'],
-  ['F', 'Tortitas para llevar', '25–30 min', 'Un táper para el lunes, otro para el viernes y otro para el sábado. Cuatro tortitas por táper.']
+  ['E', 'Compota', '20–25 min', 'Una ración para el martes, dos para el miércoles y una para el domingo. Si ya tienes la compota hecha, usa las dos raciones de merienda para los desayunos adicionales.'],
+  ['F', 'Tortitas para llevar', '25–30 min', 'Cuatro tortitas para el lunes, cuatro para el jueves, ocho para el viernes y cuatro para el sábado.']
 ];
 export const tasks=[['00–15','Cortar verduras del caldo y ponerlo a cocer','Pelar patatas y zanahorias del curry'],['15–35','Preparar verduras de la crema','Cocer lentejas y cortar verduras del nimono'],['35–55','Colar caldo y cocinar crema','Terminar curry y cocinar nimono'],['55–75','Triturar crema y cocinar compota','Terminar nimono y etiquetar recipientes'],['75–100','Preparar y cocinar tortitas','Repartir caldo, curry, verduras y crema'],['100–120','Repartir tortitas y compota','Congelar pan en porciones y organizar congelador'],['120–150','Organizar ingredientes frescos','Recoger cocina']];
-export const thaw=[['Domingo noche','Deja en la nevera la crema de calabaza, las verduras guisadas y las tortitas del lunes.'],['Lunes noche','Pasa el caldo del martes a la nevera y prepara el bocadillo de tortilla.'],['Martes noche','Pasa a la nevera el curry, las verduras guisadas y la compota del miércoles. Prepara el tarro de avena.'],['Miércoles noche','Pasa a la nevera el caldo y las verduras guisadas del jueves. Prepara el bocadillo de queso.'],['Jueves noche','Pasa a la nevera el caldo y las tortitas del viernes.'],['Viernes noche','Pasa a la nevera las tortitas del sábado.'],['Sábado noche','Pasa a la nevera el curry, el caldo y la compota del domingo. Prepara el tarro de avena.']];
+export const thaw=[['Domingo noche','Deja en la nevera la crema de calabaza, las verduras guisadas y las tortitas del lunes.'],['Lunes noche','Pasa el caldo del martes a la nevera y prepara el bocadillo de tortilla y el tarro de avena con compota del martes.'],['Martes noche','Pasa a la nevera el curry, las verduras guisadas y la compota del miércoles. Prepara dos tarros de avena, uno para cada persona.'],['Miércoles noche','Pasa a la nevera el caldo y las verduras guisadas del jueves. Prepara el bocadillo de queso y las tortitas del jueves.'],['Jueves noche','Pasa a la nevera el caldo y las ocho tortitas del viernes.'],['Viernes noche','Pasa a la nevera las tortitas del sábado.'],['Sábado noche','Pasa a la nevera el curry, el caldo y la compota del domingo. Prepara el tarro de avena.']];
