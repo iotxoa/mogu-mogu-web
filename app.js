@@ -1,4 +1,4 @@
-import { days, meals, shop, bases, tasks, thaw } from './menu.js';
+import { mealLabel, days, meals, shop, bases, tasks, thaw } from './menu.js';
 import { themes, characters, destination, mascots, portrait, icon } from './art.js';
 import { foodByDay, foodIllustration } from './food-art.js';
 import { mealLabels as labels, linkedRecipe, openRecipe, closeRecipe } from './recipe.js';
@@ -197,7 +197,7 @@ function menu() {
     '<button data-day="' + index + '" aria-pressed="' + (index === day) + '">' + label + '</button>').join('') +
     '</div></div><h2 class="day-heading">' + days[day] + '</h2><div class="recipes">' +
     labels.map((label, slot) => '<article class="dish"><button type="button" class="dish-link" data-recipe="' + day + '-' + slot + '">' +
-      foodIllustration(foodByDay[day][slot]) + '<span class="dish-copy"><span class="eyebrow">' + label +
+      foodIllustration(foodByDay[day][slot]) + '<span class="dish-copy"><span class="eyebrow">' + mealLabel(label, day, slot) +
       '</span><strong>' + meals[day][slot] + '</strong><span class="dish-open">Abrir receta</span></span></button></article>'
     ).join('') + '</div>' +
     (profile?.menu_overview ? '' : overview) + '<details class="weekly-index"><summary>Pesos y desayunos para llevar</summary>' +
@@ -257,7 +257,7 @@ function prepPage() {
     '<div class="prep-dishes">' +
     card(meals[evening][0], '<p class="eyebrow">Desayuno de Jurgi · 1 ración</p><p>' + plan.breakfast +
       '</p>' + ready(0, 'Desayuno listo') + button('Abrir receta', 'prep-dish', '0')) +
-    card(meals[evening][2], '<p class="eyebrow">Comida · 2 raciones</p><p>' + plan.lunch +
+    card(meals[evening][2], '<p class="eyebrow">' + mealLabel(labels[2], evening, 2) + '</p><p>' + plan.lunch +
       '</p>' + ready(1, 'Comida lista') + button('Abrir receta', 'prep-dish', '2')) + '</div>' +
     '<details class="weekly-index" open><summary>Al día siguiente</summary><p>' + plan.nextLunch +
       '</p><p>' + carryCare + '</p><p><a href="' + carrySource + '">Guía para llevar comida al trabajo</a></p></details>' +
@@ -273,7 +273,7 @@ function pantry() {
   return '<div class="groups">' +
     card('Ya tenemos', '<p>250 g de fideos, 500 g de avena, 1,2 kg de pan, aceite, sal, perejil y canela.</p>') +
     card('Nevera', '<p>Para el lunes, guarda la crema de calabaza de la cena, las verduras guisadas de la comida y las tortitas del desayuno.</p>') +
-    card('Congelador', '<p>Para este menú, congela las bases que vayas a usar más tarde tras enfriarlas rápidamente. El curry es para sábado y domingo. Las verduras guisadas del miércoles y el caldo del jueves se usan si estaban congelados o si los preparas de nuevo. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
+    card('Congelador', '<p>Para este menú, congela las bases que vayas a usar más tarde tras enfriarlas rápidamente. El curry es para miércoles y domingo. Las verduras guisadas del sábado y el caldo del jueves se usan si estaban congelados o si los preparas de nuevo. Si el tofu se vende en paquetes grandes, congela las porciones de final de semana siguiendo el envase.</p>') +
     card('Sobrantes previstos', '<p>140 g de arroz, 850 g de harina, 200 g de lentejas, 50 g de avena, 320 g de pan, 400 g de patatas, 50 g de zanahorias y 1 huevo. Antes de desayunos libres y meriendas.</p>') +
     '</div><h2>La noche anterior</h2><article>' +
     thaw.map(([when, what], index) => checklist('d' + index, when + ' · ' + what)).join('') +

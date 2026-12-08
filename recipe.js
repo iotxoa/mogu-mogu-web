@@ -1,4 +1,4 @@
-import { days, meals, bases } from './menu.js';
+import { days, meals, bases, mealLabel } from './menu.js';
 import { foodByDay, foodIllustration } from './food-art.js';
 import { openArtwork } from './artwork-viewer.js';
 import { icon } from './art.js';
@@ -61,7 +61,7 @@ function prepNotes(model) {
 
 function printLayout(model) {
   return `<header><div><p>Mogu Mogu · Japón · ${days[model.day]}</p><h1>${model.title}</h1>
-    <p>${mealLabels[model.slot]}</p></div>${image(model)}</header>
+    <p>${mealLabel(mealLabels[model.slot], model.day, model.slot)}</p></div>${image(model)}</header>
     ${model.prep ? '<h2>La víspera</h2>' + prepNotes(model) : ''}
     <h2>Ingredientes</h2><ul>${model.ingredients.map(value => '<li>' + value + '</li>').join('')}</ul>
     <h2>Preparación</h2><ol>${model.steps.map(value => '<li>' + value + '</li>').join('')}</ol>
@@ -88,7 +88,7 @@ export function openRecipe(day, slot, source, reviewSession = {}, jumpToReviews 
     <div class="recipe-spread">
       <div class="recipe-art">${image(active)}</div>
       <div class="recipe-heading">
-        <p class="eyebrow">${mealLabels[slot]}</p>
+        <p class="eyebrow">${mealLabel(mealLabels[slot], day, slot)}</p>
         <h2 id="recipe-title">${active.title}</h2>
         <div class="actions">
           <button type="button" class="pill icon-button" data-recipe-action="print" aria-label="Imprimir o guardar como PDF" title="Imprimir o guardar como PDF">${icon('print')}</button>

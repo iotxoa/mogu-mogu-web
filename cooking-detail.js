@@ -37,7 +37,7 @@ function curry(day, grams) {
   return dish(
     ['2 raciones de curry de lentejas · táper del ' + day, grams + ' g de arroz redondo seco'],
     [
-      'Si el curry del ' + day + ' está congelado, pásalo a la nevera la víspera. Si el del batch cooking del domingo se quedó en la nevera, haz una tanda nueva el sábado. Refrigera la mitad recién hecha para el domingo.',
+      'Si el curry del ' + day + ' está congelado, pásalo a la nevera la víspera. Si el del batch cooking se quedó en la nevera más de 48 horas, cocina curry nuevo. Si haces cuatro raciones el miércoles, congela las dos del domingo tras enfriarlas rápidamente.',
       rice(grams),
       'Para servir caliente, pon el curry en un cazo a fuego medio-bajo. Añade 1–2 cucharadas de agua si está muy espeso. Remueve desde el fondo hasta que esté bien caliente en todo el cazo.',
       'Reparte el arroz y el curry en dos raciones, uno al lado del otro. Para llevar, sigue la ficha de víspera: guarda los dos componentes fríos y calienta solo la ración que vayas a comer.'
@@ -98,14 +98,15 @@ export const cookingDetails = [
     ),
     overnightJar('martes'),
     dish(
-      ['2 raciones de verduras guisadas (nimono) · táper del martes', '300 ml de caldo vegetal · táper del martes', '4 huevos', '120 g de pan'],
+      ['1 ración de verduras guisadas', '90 g de arroz redondo seco', '125 g de tofu firme', 'Aceite y salsa de soja opcional'],
       [
-        'Separa dos raciones de verduras y 300 ml de caldo. Si estaban congelados, descongélalos en la nevera. Pon el caldo y las verduras en un cazo y calienta tapado a fuego medio-bajo. Remueve con cuidado para que la patata no se rompa.',
-        'En otra olla, pon agua a hervir. Baja los huevos con una cuchara, reduce a un hervor suave y cuenta 10–11 minutos desde que vuelva a burbujear.',
-        'Pasa los huevos a agua fría para poder pelarlos. Córtalos y comprueba que la clara y la yema estén firmes.',
-        'Para comer en casa, reparte las verduras y el caldo calientes. Para llevar, guarda las verduras con el caldo, lleva los huevos cocidos en frío y el pan aparte.'
+        'Si tienes solo la base de verduras, usa una ración que se haya enfriado y refrigerado pronto y lleve menos de 48 horas en la nevera. Si ya pasó ese plazo, cocina verduras nuevas.',
+        rice(90),
+        'Escurre y seca el tofu. Córtalo en dados y dóralo en una sartén con un poco de aceite, 2–3 minutos por cada lado. Añade un chorrito de soja si quieres.',
+        'Calienta las verduras en un cazo hasta que estén bien calientes. Pon el arroz en un cuenco y añade el tofu y las verduras.',
+        'Si lo que guardaste fue el donburi entero con arroz, úsalo solo si enfriaste el arroz en la primera hora y aún no han pasado 24 horas desde que lo cocinaste, o si lo congelaste en esa primera hora y lo has descongelado en la nevera. Recalienta una sola vez, hasta que esté bien caliente.'
       ],
-      ['A', 'D']
+      ['D']
     ),
     dish(
       ['2 raciones de crema de calabaza · táper del martes', '4 huevos', '120 g de pan', '1 cucharadita de aceite de oliva', 'Una pizca de sal'],
@@ -123,16 +124,7 @@ export const cookingDetails = [
   [
     overnightJar('miércoles'),
     overnightJar('miércoles'),
-    dish(
-      ['180 g de arroz redondo seco', '4 huevos', '2 raciones de verduras guisadas (nimono) · táper del miércoles', '1 cucharadita de aceite de oliva', '1 hoja de nori opcional', 'Sal'],
-      [
-        'Si congelaste las verduras a tiempo, descongélalas en la nevera. Si llevan desde el domingo refrigeradas, cocina verduras nuevas siguiendo la base. Para los onigiri, cuece el arroz redondo por absorción en una olla con tapa, siguiendo la proporción de agua del envase. Cuando esté tierno y no quede agua suelta, apaga el fuego y déjalo tapado 5 minutos.',
-        'Deja que el arroz pierda justo el calor suficiente para poder tocarlo. Humedece las manos con agua limpia, pon una pizca de sal en las palmas y divide el arroz en 4–6 porciones.',
-        'Aprieta con suavidad para unir los granos. Con una mano sujeta y con la otra da forma a tres lados. Si se pega en las manos, vuelve a humedecerlas. Si un triángulo no aguanta, dale forma redonda.',
-        'Bate y cuaja los huevos en una sartén con aceite hasta que no quede líquido. Calienta las verduras guisadas en un cazo hasta que salga vapor. Sirve con los onigiri y pon el nori en el último momento.'
-      ],
-      ['D']
-    ),
+    curry('miércoles', 160),
     dish(
       ['180 g de arroz redondo seco', '4 huevos', '200 g de espinacas congeladas', '2 cucharaditas de aceite de oliva', 'Salsa de soja opcional'],
       [
@@ -211,7 +203,16 @@ export const cookingDetails = [
         'Si eliges yogur, pesa 150 g y sírvelos en un bol. Si te lo llevas, ponlo en un bote con tapa y mantenlo refrigerado.'
       ]
     ),
-    curry('sábado', 160),
+    dish(
+      ['180 g de arroz redondo seco', '4 huevos', '2 raciones de verduras guisadas (nimono) · táper del sábado', '1 cucharadita de aceite de oliva', '1 hoja de nori opcional', 'Sal'],
+      [
+        'Si congelaste las verduras a tiempo, descongélalas en la nevera. Si llevan desde el domingo refrigeradas, cocina verduras nuevas siguiendo la base. Para los onigiri, cuece el arroz redondo por absorción en una olla con tapa, siguiendo la proporción de agua del envase. Cuando esté tierno y no quede agua suelta, apaga el fuego y déjalo tapado 5 minutos.',
+        'Deja que el arroz pierda justo el calor suficiente para poder tocarlo. Humedece las manos con agua limpia, pon una pizca de sal en las palmas y divide el arroz en 4–6 porciones.',
+        'Aprieta con suavidad para unir los granos. Con una mano sujeta y con la otra da forma a tres lados. Si se pega en las manos, vuelve a humedecerlas. Si un triángulo no aguanta, dale forma redonda.',
+        'Bate y cuaja los huevos en una sartén con aceite hasta que no quede líquido. Calienta las verduras guisadas en un cazo hasta que salga vapor. Sirve con los onigiri y pon el nori en el último momento.'
+      ],
+      ['D']
+    ),
     dish(
       ['180 g de arroz redondo seco', '150 g de tofu firme', '2 huevos', '150 g de zanahoria', '150 g de calabacín', '1 cucharada de aceite de oliva'],
       [
@@ -255,7 +256,7 @@ export const batchDetails = {
       'Lava las verduras y córtalas en trozos gruesos, de unos 3 cm. Ponlas en una olla grande con el agua, la sal y el jengibre si lo usas.',
       'Lleva a ebullición y reduce a un hervor suave. Cuece 35–40 minutos. El caldo debe tomar color y las verduras deben estar tan blandas que se aplasten con un tenedor.',
       'Cuela el caldo sobre un recipiente resistente al calor. Guarda el líquido como caldo. Quita el jengibre del colador y pasa la zanahoria y el calabacín cocidos a un bol. Usarás todo lo que hay en ese bol para la crema de calabaza.',
-      'Mide el líquido y completa con agua caliente si tienes menos de 2 l. Reparte en cuatro táperes. Etiquétalos «Caldo · martes» (300 ml), «Caldo · jueves» (800 ml), «Caldo · viernes» (300 ml) y «Caldo · domingo» (600 ml). Enfría rápido en porciones y congela los cuatro táperes.'
+      'Mide el líquido y completa con agua caliente si tienes menos de 2 l. Reparte en cuatro táperes. Etiquétalos «Caldo · reserva» (300 ml), «Caldo · jueves» (800 ml), «Caldo · viernes» (300 ml) y «Caldo · domingo» (600 ml). Enfría rápido en porciones y congela los cuatro táperes.'
     ]
   ),
   B: dish(
@@ -274,7 +275,7 @@ export const batchDetails = {
       'Aclara las lentejas en un colador. Pela las patatas y las zanahorias y córtalas en dados de 1–1,5 cm para que se cuezan a la vez.',
       'Pon las lentejas en una olla grande con aproximadamente 1 l de agua. Cuando hiervan, baja a fuego suave y remueve a ratos. Cuando estén muy blandas y empiecen a deshacerse, retira momentáneamente del fuego y tritura.',
       'Añade patata, zanahoria, aceite y las especias que quieras usar. Vuelve a fuego medio-bajo y cuece con la tapa entreabierta, removiendo el fondo a menudo. Añade agua caliente poco a poco si ya no puedes remover con facilidad.',
-      'Prueba tras unos 15–20 minutos: tanto la patata como la zanahoria deben ceder al pincharlas. Ajusta la sal. Reparte en dos recipientes de dos raciones. Etiqueta uno «Curry · sábado» y el otro «Curry · domingo». Enfría en porciones poco profundas y congela.'
+      'Prueba tras unos 15–20 minutos: tanto la patata como la zanahoria deben ceder al pincharlas. Ajusta la sal. Reparte en dos recipientes de dos raciones. Etiqueta uno «Curry · miércoles» y el otro «Curry · domingo». Enfría en porciones poco profundas y congela.'
     ]
   ),
   D: dish(
@@ -283,7 +284,7 @@ export const batchDetails = {
       'Lava las verduras. Pela las patatas y corta las tres verduras en trozos de tamaño parecido, de unos 2 cm. Deja el calabacín separado.',
       'Pon patata, zanahoria y los 300 ml de agua en una olla. Lleva a ebullición suave, tapa y cocina unos 10 minutos.',
       'Añade el calabacín y la soja opcional. Tapa y cuece unos 8–12 minutos más. Da una vuelta suave. Si desaparece el líquido, añade un chorrito de agua.',
-      'Apaga cuando la patata se pueda pinchar sin resistencia y el calabacín conserve la forma. Divide en tres recipientes de dos raciones con algo de jugo en cada uno. Etiqueta los táperes «Verduras guisadas · lunes», «Verduras guisadas · miércoles» y «Verduras guisadas · martes». Enfríalos, guarda el del lunes en la nevera y congela los otros dos.'
+      'Apaga cuando la patata se pueda pinchar sin resistencia y el calabacín conserve la forma. Divide en tres recipientes de dos raciones con algo de jugo en cada uno. Etiqueta los táperes «Verduras guisadas · lunes», «Verduras guisadas · martes» y «Verduras guisadas · sábado». Enfríalos, guarda el del lunes en la nevera y congela los otros dos.'
     ]
   ),
   E: dish(

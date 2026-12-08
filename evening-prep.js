@@ -11,16 +11,16 @@ export const eveningPrep = [
   {
     evening: 'Lunes 7',
     breakfast: 'Cuaja del todo una tortilla de 2 huevos, enfríala y monta el bocadillo con 100 g de pan. Envuélvelo, déjalo en la nevera y deja una mandarina junto a la bolsa.',
-    lunch: 'Aparta dos raciones de verduras guisadas y 300 ml de caldo. Cuece cuatro huevos y deja listo el pan. Si ya preparas el táper, enfría y guarda cada componente en la nevera.',
-    nextLunch: 'Calienta el caldo con las verduras y añade los huevos al comer. Lleva el pan aparte. Para la cena, separa dos raciones de crema de calabaza y haz la tortilla al momento.',
+    lunch: 'Aparta una ración de verduras guisadas para el donburi de Irati. Deja pesados 90 g de arroz seco y prepara 125 g de tofu.',
+    nextLunch: 'Cuece el arroz y dora el tofu al preparar el donburi. Para la cena, separa dos raciones de crema de calabaza y haz la tortilla al momento.',
     irati: 'Mezcla 50 g de avena, 150 g de yogur y 50 ml de leche en un tarro. Guárdalo en la nevera y añade una ración de compota de manzana al comer. Si ya es martes, puedes mezclarlo todo al momento.',
     rice: false
   },
   {
     evening: 'Martes 8',
     breakfast: 'Pasa la compota del miércoles a la nevera. Mezcla en un tarro 50 g de avena, 150 g de yogur y 50 ml de leche. Guarda el tarro en frío y añade la compota por la mañana si sigue descongelándose.',
-    lunch: 'Para los onigiri, cuece 180 g de arroz en seco, forma cuatro bolas y cuaja cuatro huevos. Aparta dos raciones de verduras guisadas. Si las del domingo quedaron en la nevera, cocina verduras nuevas. Enfría y refrigera el arroz en la primera hora.',
-    nextLunch: 'Lleva los onigiri, la tortilla y las verduras en frío. Añade el alga nori al comer. Si te viene mejor preparar el arroz por la mañana, puedes hacerlo entonces.',
+    lunch: 'Aparta dos raciones de curry. Si lo congelaste a tiempo, pásalo a la nevera. Si lleva más de 48 horas refrigerado, cocina curry nuevo. Deja pesados 160 g de arroz seco para mañana o cuécelos esta noche siguiendo la pauta del arroz.',
+    nextLunch: 'Sirve el curry caliente con el arroz. Si la comida va en táper, guarda ambos en frío y recalienta una sola vez hasta que estén bien calientes.',
     irati: 'Prepara tu propio tarro con 50 g de avena, 150 g de yogur y 50 ml de leche. Déjalo en la nevera y añade una ración de compota al desayunar. Si solo tienes un táper de compota del miércoles, usa una ración de la de merienda para el segundo tarro.',
     rice: true
   },
@@ -43,15 +43,15 @@ export const eveningPrep = [
   {
     evening: 'Viernes 11',
     breakfast: 'Pasa las tortitas del sábado del congelador a la nevera y deja listos 125 g de yogur y una pieza de fruta.',
-    lunch: 'Si congelaste el curry, pásalo a la nevera. Si se quedó refrigerado desde el domingo de batch cooking, prepara una tanda nueva el sábado. Deja pesados 160 g de arroz seco para cocerlos el sábado.',
-    nextLunch: 'Cuece el arroz para comer. Si haces curry nuevo, enfría y refrigera enseguida la mitad para el domingo. El chahan de la cena se hace con arroz recién cocido.',
+    lunch: 'Si congelaste las verduras guisadas, pásalas a la nevera. Si se quedaron refrigeradas desde el batch, hazlas de nuevo. Deja pesados 180 g de arroz seco para los onigiri.',
+    nextLunch: 'Cuece el arroz, forma los onigiri y cuaja los huevos. Sirve con las verduras guisadas. El chahan de la cena se hace con arroz recién cocido.',
     irati: 'Deja listos el pan y el queso fresco, o separa la ración de yogur.',
     rice: true
   },
   {
     evening: 'Sábado 12',
     breakfast: 'Pasa la compota del domingo a la nevera y prepara el tarro con 50 g de avena, 150 g de yogur y 50 ml de leche. Añade la compota cuando esté descongelada.',
-    lunch: 'Si el curry del domingo está congelado, pásalo a la nevera. Si hiciste curry nuevo el sábado, usa la mitad que refrigeraste. Si mañana necesitáis tener la comida lista, cuece 180 g de arroz, enfríalo rápido en dos porciones y refrigéralo aparte.',
+    lunch: 'Si el curry del domingo está congelado, pásalo a la nevera. Si haces curry nuevo el domingo, cuécelo junto con el arroz por separado. Si mañana necesitáis tener la comida lista, cuece 180 g de arroz, enfríalo rápido en dos porciones y refrigéralo aparte.',
     nextLunch: 'Reparte el curry reservado para el domingo. Calienta solo la ración que vais a comer. Si estáis en casa, podéis cocer el arroz justo antes de comer.',
     irati: 'Elige qué aprovechar de la despensa. Deja a mano el pan o la avena y guarda el yogur o el queso en frío.',
     rice: true
